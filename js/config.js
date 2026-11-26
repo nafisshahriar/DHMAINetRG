@@ -118,20 +118,20 @@ function createMemberCard(member, onClick = true) {
 //         <div class="spacing"></div>
 //         <div class="members-page">
 //             <h1 class="section-title" style="color:#2c50b1;">Meet the Team</h1>
-            
+
 //             <h2 class="subsection-title">Principal Investigator</h2>
 //             <br>
 //             <div class="member-group">
 //                 ${createMemberCard(pi)}
 //             </div>
-            
+
 //             <br>
 //             <h2 class="subsection-title">External Advisor</h2>
 //             <br>
 //             <div class="member-group">
 //                 ${advisors.map((advisor) => createMemberCard(advisor)).join("")}
 //             </div>
-            
+
 //             <br>
 //             <h2 class="subsection-title">Researchers</h2>
 //             <br>
@@ -183,9 +183,7 @@ function homePage() {
         </h2>
         <br>
         <div class="member-group member-group-advisors">
-          ${advisors
-            .map((advisor) => createMemberCard(advisor))
-            .join("")}
+          ${advisors.map((advisor) => createMemberCard(advisor)).join("")}
         </div>
         <br>
       </section>
@@ -210,8 +208,7 @@ function homePage() {
         <div class="member-group member-group-researchers">
           ${researchers
             .filter(
-              (researcher) =>
-                !researcher.hideFromHome && !researcher.alumni,
+              (researcher) => !researcher.hideFromHome && !researcher.alumni,
             )
             .map((researcher) => createMemberCard(researcher))
             .join("")}
@@ -510,7 +507,8 @@ const websiteData = {
       email: "hasan.mahmood@ewubd.edu",
       scholar: "https://scholar.google.com/citations?user=M0oP3RMAAAAJ&hl=en",
       github: "https://github.com/hmaislam",
-      website: "https://fse.ewubd.edu/computer-science-engineering/faculty-view/hasan.mahmood",
+      website:
+        "https://fse.ewubd.edu/computer-science-engineering/faculty-view/hasan.mahmood",
       linkedin:
         "https://www.linkedin.com/in/hasan-mahmood-aminul-islam-ph-d-02a4ab30/",
       bio: "DR. HASAN MAHMOOD AMINUL ISLAM is currently working as an Assistant Professor in the department of CSE, East West University, Dhaka, Bangladesh. Presently, his research group(<a href='https://dhmairg.net'>DHMAINetRG</a>) is mostly focusing on the innovation of lightweight IoT testbed for the Future IoT Architecture. Previously, he worked as a Specialist in system-on-chip (SoC) Software at Nokia headquarters, Espoo, Finland, where the key responsibility was to develop Layer1-Low (l1low) System-on-Chip (SoC) Software driver development for 5G (2019-2022). He received a Doctor of Science in Technology (CSE) from the School of Science, Aalto University, Finland in 2018. As part of his doctoral studies, he worked on Future Internet Architecture (ICN) in the EU-H2020 POINT project. He received a Masters Degree in Networking and Services majoring in Distributed Systems and Data Communication, from the University of Helsinki, Finland. As part of his Master's thesis, he worked in the Nomadic Lab, L M Ericsson, Finland, where he closely worked with the IETF community on the data channel protocol options of the RTCWeb. His research interest includes Data Communications and Distributed System, Internet protocols, IoT protocols, Future Internet Architecture, Information-Centric Networking Architecture, and Delay Tolerant Networking. Presently, he is also focusing on Machine Learning",
@@ -528,7 +526,7 @@ const websiteData = {
         "ACM ICN 2017 - <strong>Best Demo Award</strong>",
       ],
     },
-    
+
     // Co-Directors: IDs (SMNS, SFI, PA) are also used by projects & publications.
     // These people are NOT listed again under `researchers` (IDs must be unique).
 
@@ -555,7 +553,6 @@ const websiteData = {
         ],
       },
       {
-        
         id: "DRI",
         name: "Riadul Islam",
         image: "images/riadul_islam.webp",
@@ -577,8 +574,7 @@ const websiteData = {
           "Research Assistant at Concordia University, Canada <strong>(Sep 2009 – Aug 2011)</strong>",
           "Lecturer at University of Asia Pacific, Dhaka <strong>(Oct 2007 – Aug 2009)</strong>",
         ],
-      }
-      
+      },
     ],
 
     coDirectors: [
@@ -587,7 +583,10 @@ const websiteData = {
         name: "S. M. Nafis Shahriar",
         image: "images/nafis.webp",
         role: "Assistant",
-        badges: [{ text: "Co-Director", color: "#aa1717" }, { text: "Scrum Master: DTN Group", color: "#65a5ca" }],
+        badges: [
+          { text: "Co-Director", color: "#aa1717" },
+          { text: "Scrum Master: DTN Group", color: "#65a5ca" },
+        ],
         email: "2023-3-60-071@std.ewubd.edu",
         scholar: "https://scholar.google.com/citations?user=pFzjsoIAAAAJ&hl=en",
         github: "https://github.com/nafisshahriar",
@@ -608,19 +607,23 @@ const websiteData = {
           "National High School Programming Contest 2017 - <strong>14th in Dhaka Regional Round</strong>",
         ],
       },
-       {
-       id: "PA",
+      {
+        id: "PA",
         name: "Pulok Akibuzzaman",
         image: "images/pulok.webp",
         role: "Assistant",
-        badges: [{ text: "Co-Director", color: "#aa1717" }, { text: "Scrum Master: ICN Group", color: "#65a5ca" },{ text: "Lead: CCN-IoV", color: "#1e293b" }],
+        badges: [
+          { text: "Co-Director", color: "#aa1717" },
+          { text: "Scrum Master: ICN Group", color: "#65a5ca" },
+          { text: "Lead: CCN-IoV", color: "#1e293b" },
+        ],
         email: "2023-3-60-051@std.ewubd.edu",
         github: "https://github.com/Pulok-Akibuzzaman",
         linkedin: "https://www.linkedin.com/in/pulok-akibuzzaman-73a21229a/",
         bio: "Pulok Akibuzzaman is currently pursuing a B.Sc in Computer Science and Engineering (CSE) at East West University (EWU), Dhaka, Bangladesh. He has a real love for programming, system development and emerging fields such as cybersecurity. During his academic journey, he has worked on notable projects, including the development of a Metro Rail Ticketing System. He has strong proficiency in C, C++, Java and Python. Capture The Flag (CTF) challenges are also proving to be an excellent way to build hands-on cybersecurity skills for him. Currently, he has been working as a research trainee under the supervision of Dr. Hasan Mahmood Aminul Islam since 2025.",
         experience: [
           "Research Assistant at DHMAINetRG, Dhaka <strong>(Jan 2025 – Present)</strong>",
-        ], 
+        ],
       },
       {
         id: "SFI",
@@ -628,15 +631,18 @@ const websiteData = {
         image: "images/sfi.webp",
         role: "Assistant",
         email: "2024-1-60-331@std.ewubd.edu",
-        badges: [{ text: "Co-Director", color: "#aa1717" }, { text: "Scrum Master: Networks", color: "#65a5ca" }, { text: "PRIoTPS Lead", color: "#1e293b" }],
+        badges: [
+          { text: "Co-Director", color: "#aa1717" },
+          { text: "Scrum Master: Networks", color: "#65a5ca" },
+          { text: "PRIoTPS Lead", color: "#1e293b" },
+        ],
         github: "https://github.com/sadiafahmida",
         linkedin: "https://www.linkedin.com/in/sadia-fahmida-islam-84734b287",
         bio: "Sadia Fahmida Islam is pursuing a B.Sc. in Computer Science and Engineering at East West University, Dhaka, Bangladesh. She has completed several projects in UI/UX design and programming with C, C++, Java script, and Python, and completed the Headstarter Fellowship in AI. Her interest has recently grown in Cybersecurity and its applications in technology and research. Alongside her studies, she has worked as a Research and Development Assistant and Academic Coordinator at non-profit organizations, gaining valuable leadership experience as the Best Academic Coordinator and mentoring students in various science and Olympiad programs. She is also an active public speaker, contributing to awareness and education initiatives.",
         experience: [
           "Research Assistant at DHMAINetRG, Dhaka <strong>(Oct 2025 – Present)</strong>",
         ],
-      }
-     
+      },
     ],
 
     researchers: [
@@ -816,7 +822,10 @@ const websiteData = {
         role: "Assistant",
         email: "2023-3-60-066@std.ewubd.edu",
         github: "https://github.com/masum-mir",
-        badges: [{ text: "Coordinator", color: "#72A276" }, { text: "ICN-CLA Lead", color: "#1e293b" }],
+        badges: [
+          { text: "Coordinator", color: "#72A276" },
+          { text: "ICN-CLA Lead", color: "#1e293b" },
+        ],
         linkedin: "https://www.linkedin.com/in/md-masum-mir/",
         bio: "Masum is an undergraduate student of Computer Science and Engineering at East West University, Dhaka, Bangladesh. Alongside his studies, he works as a Research Assistant in DHMAINetRG under the supervision of Dr. Hasan Mahmood Aminul Islam.",
         experience: [
@@ -1154,322 +1163,352 @@ const websiteData = {
     },
   ],
   publications: {
-  years: [
-    {
-      year: "2026",
-      items: [
-        {
-        type: "conference",
-        memberIds: ["SMNS", "PA", "MAUZ", "NRA", "SFI", "DMG", "DHMAI"],
-        highlightForMember: {
-          SMNS: ["S.M.N. Shahriar"],
-          PA: ["P. Akibuzzaman"],
-          MAUZ: ["M.A.U. Zaman"],
-          NRA: ["N.R. Aurna"],
-          SFI: ["S.F. Islam"],
-          DMG: ["M. Georgiades"],
-          DHMAI: ["H.M.A. Islam"],
-        },
-        text:"S.M.N. Shahriar, P. Akibuzzaman, M.A.U. Zaman, N.R. Aurna, S.F. Islam, M. Georgiades, and H.M.A. Islam. \"Protocol-Aware Geometric Inconsistency Analysis Framework for IoT Network Manifold Anomalies.\" in 13th International Conference on Next Generation Computing, Communication, Systems and Security (NSysS 2026)."
-        },
-        {
-        type: "journal",
-        memberIds: ["DMG", "DHMAI"],
-        highlightForMember: {
-          DMG: ["Michael Georgiades"],
-          DHMAI: ["Hasan Islam"],
-        },
-        text: "Michael Georgiades, Iacovos Ioannou, Hasan Islam, Ferheen Ayaz, Yun Hou, Kin-Hon Ho. \"Enhanced Vehicular Edge Offloading through SLA-Based Deep Reinforcement Learning and Risk-Aware Bandits.\" in IEEE Transactions on Network and Service Management, 2026, (Impact Factor: 5.7). doi: <a href=\"https://doi.org/10.1109/TNSM.2026.3742669\">10.1109/TNSM.2026.3742669</a>",
-        },
-        {
-        type: "journal",
-        memberIds: ["DHMAI", "SMNS", "PA", "MRM", "DMG", "AS", "NRA", "MIO"],
-        highlightForMember: {
-          DHMAI: ["H.M.A. Islam"],
-          SMNS: ["S.M.N. Shahriar"],
-          PA: ["P.Akibuzzaman"],
-          MRM: ["M.R. Maharaz"],
-          DMG: ["M.Georgiades"],
-          AS: ["A.Sajid"],
-          NRA: ["N. R. Aurna"],
-          MIO: ["M.I. Ohi"],
-        },
-        text: "H.M.A. Islam, S.M.N. Shahriar, P.Akibuzzaman, M.R. Maharaz, M.Georgiades, A.Sajid, N. R. Aurna, F.Islam, M.I. Ohi, and M.K.M. Khan. \"OppNDA: A Modular and Scalable Automation Framework for Streamlining DTN Research with the ONE Simulator.\"  in IEEE Access, 2026, (Impact Factor: 4.2). doi: <a href=\"https://doi.org/10.1109/ACCESS.2026.3737018\">10.1109/ACCESS.2026.3737018</a>",
-        
-        },
-        {
-          type: "journal",
-          memberIds: ["DHMAI", "MRM", "DMG", "SMNS", "PA", "NRA", "MASUM", "DRI"],
-          highlightForMember: {
-            DHMAI: ["Hasan M. A."],
-            MRM: ["Md M. R. Maharaz"],
-            DMG: ["M. Georgiades"],
-            SMNS: ["S. M. N. Shahriar"],
-            PA: ["P. Akibuzzaman"],
-            NRA: ["N. R. Aurna"],
-            MASUM: ["Md Masum"],
-            DRI: ["Riadul Islam"],
+    years: [
+      {
+        year: "2026",
+        items: [
+          {
+            type: "journal",
+            memberIds: ["DMG", "II", "DHMAI", "FA", "YH", "KHH"],
+            highlightForMember: {
+              MG: ["Michael Georgiades"],
+              II: ["Iacovos Ioannou"],
+              HMAI: ["Hasan Mahmood Aminul Islam"],
+              FA: ["Ferheen Ayaz"],
+              YH: ["Yun Hou"],
+              KHH: ["Kin-Hon Ho"],
+            },
+            text: 'Michael Georgiades, Iacovos Ioannou, Hasan Mahmood Aminul Islam, Ferheen Ayaz, Yun Hou, and Kin-Hon Ho. "Intelligent Task Offloading in the Internet of Vehicles: A Systematic Survey of Architectures, Learning-Based Orchestration and Evaluation." Systematic Review, Electronics (MDPI), 2026, (Impact Factor: 2.9).',
           },
-          text: "Islam, Hasan M. A., Md M. R. Maharaz, M. Georgiades, S. M. N. Shahriar, P. Akibuzzaman, N. R. Aurna, Md Masum, and Riadul Islam. \"STGen: A Lightweight Process-Based Testbed for Scalable IoT Protocol Evaluation with Physically Validated Synthetic Sensor and Anomaly Generation.\" Journal of Sensor and Actuator Networks 15, no. 4: 63. (Impact Factor 4.8). doi: <a href=\"https://doi.org/10.3390/jsan15040063\">10.3390/jsan15040063</a>",
-          
-        },
-        {
-          type: "conference",
-          memberIds: ["DHMAI", "MRM", "DMG"],
-          highlightForMember: {
-            DHMAI: ["Hasan MA Islam"],
-            MRM: ["Md MR Maharaz"],
-            DMG: ["Michael Georgiades"],
+          {
+            type: "conference",
+            memberIds: ["SMNS", "PA", "MAUZ", "NRA", "SFI", "DMG", "DHMAI"],
+            highlightForMember: {
+              SMNS: ["S.M.N. Shahriar"],
+              PA: ["P. Akibuzzaman"],
+              MAUZ: ["M.A.U. Zaman"],
+              NRA: ["N.R. Aurna"],
+              SFI: ["S.F. Islam"],
+              DMG: ["M. Georgiades"],
+              DHMAI: ["H.M.A. Islam"],
+            },
+            text: 'S.M.N. Shahriar, P. Akibuzzaman, M.A.U. Zaman, N.R. Aurna, S.F. Islam, M. Georgiades, and H.M.A. Islam. "Protocol-Aware Geometric Inconsistency Analysis Framework for IoT Network Manifold Anomalies." in 13th International Conference on Next Generation Computing, Communication, Systems and Security (NSysS 2026).',
           },
-          text: "Hasan MA Islam, Md MR Maharaz, F Ahmed, Mahir FH Dipto, Md MH Shafin, and Michael Georgiades. Towards A Protocol-Agnostic Universal Middleware For IoT With Edge Intelligence. The 22nd Annual International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT 2026).",
-          
-        },
-        {
-          type: "conference",
-          memberIds: ["MRM", "MIO", "MAUZ", "AS", "SFI", "PA", "MASUM", "SMNS", "NRA", "DHMAI", "DMG"],
-          highlightForMember: {
-            MRM: ["Md MR Maharaz"],
-            MIO: ["MI Ohi"],
-            MAUZ: ["MAU Zaman"],
-            AS: ["A Sajid"],
-            SFI: ["Sadia FI"],
-            PA: ["P Akibuzzaman"],
-            MASUM: ["Md Masum"],
-            SMNS: ["SMN Shahriar"],
-            NRA: ["NR Aurna"],
-            DHMAI: ["Hasan MA Islam"],
-            DMG: ["Michael Georgiades"],
+          {
+            type: "journal",
+            memberIds: ["DMG", "DHMAI"],
+            highlightForMember: {
+              DMG: ["Michael Georgiades"],
+              DHMAI: ["Hasan Islam"],
+            },
+            text: 'Michael Georgiades, Iacovos Ioannou, Hasan Islam, Ferheen Ayaz, Yun Hou, Kin-Hon Ho. "Enhanced Vehicular Edge Offloading through SLA-Based Deep Reinforcement Learning and Risk-Aware Bandits." in IEEE Transactions on Network and Service Management, 2026, (Impact Factor: 5.7). doi: <a href="https://doi.org/10.1109/TNSM.2026.3742669">10.1109/TNSM.2026.3742669</a>',
           },
-          text: "Md MR Maharaz, MI Ohi, MAU Zaman, A Sajid, Sadia FI, P Akibuzzaman, Md Masum, SMN Shahriar, NR Aurna, Hasan MA Islam, and Michael Georgiades. PRIoTP: Towards Context-Aware Partial Reliable Application-Layer IoT Protocol with Edge Intelligence. The 22nd Annual International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT 2026).",
-          
-        },
-        {
-          type: "conference",
-          memberIds: ["DHMAI", "DMG"],
-          highlightForMember: {
-            DHMAI: ["Hasan Mahmood Aminul Islam"],
-            DMG: ["Michael Georgiades"],
+          {
+            type: "journal",
+            memberIds: [
+              "DHMAI",
+              "SMNS",
+              "PA",
+              "MRM",
+              "DMG",
+              "AS",
+              "NRA",
+              "MIO",
+            ],
+            highlightForMember: {
+              DHMAI: ["H.M.A. Islam"],
+              SMNS: ["S.M.N. Shahriar"],
+              PA: ["P.Akibuzzaman"],
+              MRM: ["M.R. Maharaz"],
+              DMG: ["M.Georgiades"],
+              AS: ["A.Sajid"],
+              NRA: ["N. R. Aurna"],
+              MIO: ["M.I. Ohi"],
+            },
+            text: 'H.M.A. Islam, S.M.N. Shahriar, P.Akibuzzaman, M.R. Maharaz, M.Georgiades, A.Sajid, N. R. Aurna, F.Islam, M.I. Ohi, and M.K.M. Khan. "OppNDA: A Modular and Scalable Automation Framework for Streamlining DTN Research with the ONE Simulator."  in IEEE Access, 2026, (Impact Factor: 4.2). doi: <a href="https://doi.org/10.1109/ACCESS.2026.3737018">10.1109/ACCESS.2026.3737018</a>',
           },
-          text: "Michael Georgiades, Charalambia Varnava, Andreas Gregoriades, Iacovos Ioannou, Lakis Christodoulou, Hasan Mahmood Aminul Islam, Kin-Hon Ho and Yun Hou. From Correlation to Causation in Intrusion Detection Systems: A Double Machine Learning Approach for IoT Network Behaviour Analysis. The 22nd Annual International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT 2026).",
-          
-        },
-        {
-          type: "conference",
-          memberIds: ["DMG", "DHMAI"],
-          highlightForMember: {
-            DMG: ["M. Georgiades"],
-            DHMAI: ["H. M. A. Islam"],
+          {
+            type: "journal",
+            memberIds: [
+              "DHMAI",
+              "MRM",
+              "DMG",
+              "SMNS",
+              "PA",
+              "NRA",
+              "MASUM",
+              "DRI",
+            ],
+            highlightForMember: {
+              DHMAI: ["Hasan M. A."],
+              MRM: ["Md M. R. Maharaz"],
+              DMG: ["M. Georgiades"],
+              SMNS: ["S. M. N. Shahriar"],
+              PA: ["P. Akibuzzaman"],
+              NRA: ["N. R. Aurna"],
+              MASUM: ["Md Masum"],
+              DRI: ["Riadul Islam"],
+            },
+            text: 'Islam, Hasan M. A., Md M. R. Maharaz, M. Georgiades, S. M. N. Shahriar, P. Akibuzzaman, N. R. Aurna, Md Masum, and Riadul Islam. "STGen: A Lightweight Process-Based Testbed for Scalable IoT Protocol Evaluation with Physically Validated Synthetic Sensor and Anomaly Generation." Journal of Sensor and Actuator Networks 15, no. 4: 63. (Impact Factor 4.8). doi: <a href="https://doi.org/10.3390/jsan15040063">10.3390/jsan15040063</a>',
           },
-          text: "M. Georgiades, I. Ioannou, H. M. A. Islam, K. -H. Ho, Y. Hou and A. Gregoriades, \"Intrinsic Explanation Stability under Adversarial Perturbations in Self-Explaining Neural Networks for IoT Firmware Malware Detection,\" 2026 IFIP Networking Conference (IFIP Networking), Lugano, Switzerland, 2026, pp. 1-6, doi:<a href=\"https://doi.org/10.23919/IFIPNetworking70592.2026.11579092\">10.23919/IFIPNetworking70592.2026.11579092</a>.",
-         
-        },
-        {
-          type: "conference",
-          memberIds: ["PA", "SMNS", "MAUZ", "MRM", "DHMAI"],
-          highlightForMember: {
-            PA: ["P. Akibuzzaman"],
-            SMNS: ["S.M.N. Shahriar"],
-            MAUZ: ["M.A.U. Zaman"],
-            MRM: ["M.R. Maharaz"],
-            DHMAI: ["H.M.A. Islam"],
+          {
+            type: "conference",
+            memberIds: ["DHMAI", "MRM", "DMG"],
+            highlightForMember: {
+              DHMAI: ["Hasan MA Islam"],
+              MRM: ["Md MR Maharaz"],
+              DMG: ["Michael Georgiades"],
+            },
+            text: "Hasan MA Islam, Md MR Maharaz, F Ahmed, Mahir FH Dipto, Md MH Shafin, and Michael Georgiades. Towards A Protocol-Agnostic Universal Middleware For IoT With Edge Intelligence. The 22nd Annual International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT 2026).",
           },
-          text: "P. Akibuzzaman, S.M.N. Shahriar, M.A.U. Zaman, M.R. Maharaz, H.M.A. Islam, J.T. Maowa, M. Rahman, 2026. \"Integration and Validation of Map Data in the ONE Simulator: IoV in Dhaka City Perspective,\" 2025 28th International Conference on Computer and Information Technology (ICCIT), Cox's Bazar, Bangladesh, 2025, pp. 4927-4932, doi:<a href=\"https://doi.org/10.1109/ICCIT68739.2025.11491083\">10.1109/ICCIT68739.2025.11491083</a>.",
-          
-        },
-        {
-          type: "conference",
-          memberIds: ["SMNS", "PA", "MAUZ", "MRM", "DHMAI"],
-          highlightForMember: {
-            SMNS: ["S. M. N. Shahriar"],
-            PA: ["P. Akibuzzaman"],
-            MAUZ: ["M. A. U. Zaman"],
-            MRM: ["M. R. Maharaz"],
-            DHMAI: ["H. M. A. Islam"],
+          {
+            type: "conference",
+            memberIds: [
+              "MRM",
+              "MIO",
+              "MAUZ",
+              "AS",
+              "SFI",
+              "PA",
+              "MASUM",
+              "SMNS",
+              "NRA",
+              "DHMAI",
+              "DMG",
+            ],
+            highlightForMember: {
+              MRM: ["Md MR Maharaz"],
+              MIO: ["MI Ohi"],
+              MAUZ: ["MAU Zaman"],
+              AS: ["A Sajid"],
+              SFI: ["Sadia FI"],
+              PA: ["P Akibuzzaman"],
+              MASUM: ["Md Masum"],
+              SMNS: ["SMN Shahriar"],
+              NRA: ["NR Aurna"],
+              DHMAI: ["Hasan MA Islam"],
+              DMG: ["Michael Georgiades"],
+            },
+            text: "Md MR Maharaz, MI Ohi, MAU Zaman, A Sajid, Sadia FI, P Akibuzzaman, Md Masum, SMN Shahriar, NR Aurna, Hasan MA Islam, and Michael Georgiades. PRIoTP: Towards Context-Aware Partial Reliable Application-Layer IoT Protocol with Edge Intelligence. The 22nd Annual International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT 2026).",
           },
-          text: "S. M. N. Shahriar, P. Akibuzzaman, M. A. U. Zaman, M. R. Maharaz and H. M. A. Islam, \"The Impact of Pedestrian Movement on IoV Performance and Simulation,\" 2025 28th International Conference on Computer and Information Technology (ICCIT), Cox's Bazar, Bangladesh, 2025, pp. 2004-2009, doi:<a href=\"https://doi.org/10.1109/ICCIT68739.2025.11491296\">10.1109/ICCIT68739.2025.11491296</a>.",
-          
-        },
-        {
-          type: "conference",
-          memberIds: ["SFI", "PA", "SMNS", "MRM", "DHMAI"],
-          highlightForMember: {
-            SFI: ["S.F. Islam"],
-            PA: ["P. Akibuzzaman"],
-            SMNS: ["S.M.N. Shahriar"],
-            MRM: ["M.R. Maharaz"],
-            DHMAI: ["H.M.A. Islam"],
+          {
+            type: "conference",
+            memberIds: ["DHMAI", "DMG"],
+            highlightForMember: {
+              DHMAI: ["Hasan Mahmood Aminul Islam"],
+              DMG: ["Michael Georgiades"],
+            },
+            text: "Michael Georgiades, Charalambia Varnava, Andreas Gregoriades, Iacovos Ioannou, Lakis Christodoulou, Hasan Mahmood Aminul Islam, Kin-Hon Ho and Yun Hou. From Correlation to Causation in Intrusion Detection Systems: A Double Machine Learning Approach for IoT Network Behaviour Analysis. The 22nd Annual International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT 2026).",
           },
-          text: "F. Islam, M.H. Ratul, S.F. Islam, A.H. Irani, P. Akibuzzaman, S.M.N. Shahriar, M.R. Maharaz, H.M.A. Islam. \"CCBP: Towards Content-Centric Abstraction for Bundle Protocol of DTN Architecture,\" 2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN), Chittagong, Bangladesh, 2026, pp. 1-6, doi: <a href=\"https://doi.org/10.1109/QPAIN69676.2026.11545753\">10.1109/QPAIN69676.2026.11545753</a>",
-        },
-        {
-          type: "conference",
-          memberIds: ["MIO", "AS", "PA", "SMNS", "MAUZ", "DHMAI", "MRM"],
-          highlightForMember: {
-            MIO: ["M.I. Ohi"],
-            AS: ["A. Sajid"],
-            PA: ["P. Akibuzzaman"],
-            SMNS: ["S.M.N. Shahriar"],
-            MAUZ: ["M.A.U. Zaman"],
-            DHMAI: ["H.M.A. Islam"],
-            MRM: ["M.R. Maharaz"],
+          {
+            type: "conference",
+            memberIds: ["DMG", "DHMAI"],
+            highlightForMember: {
+              DMG: ["M. Georgiades"],
+              DHMAI: ["H. M. A. Islam"],
+            },
+            text: 'M. Georgiades, I. Ioannou, H. M. A. Islam, K. -H. Ho, Y. Hou and A. Gregoriades, "Intrinsic Explanation Stability under Adversarial Perturbations in Self-Explaining Neural Networks for IoT Firmware Malware Detection," 2026 IFIP Networking Conference (IFIP Networking), Lugano, Switzerland, 2026, pp. 1-6, doi:<a href="https://doi.org/10.23919/IFIPNetworking70592.2026.11579092">10.23919/IFIPNetworking70592.2026.11579092</a>.',
           },
-          text: "M.I. Ohi, A. Sajid, P. Akibuzzaman, S.M.N. Shahriar, M.A.U. Zaman, H.M.A. Islam, M.R. Maharaz. \"Design and Implementation of a Generative Pre-Trained Transformer for Universities of Bangladesh,\" 2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN), Chittagong, Bangladesh, 2026, pp. 1-6, doi: <a href=\"https://doi.org/10.1109/QPAIN69676.2026.11545594\">10.1109/QPAIN69676.2026.11545594</a>.",
-        },
-        {
-          type: "conference",
-          memberIds: ["MRM", "SMNS", "PA", "DHMAI"],
-          highlightForMember: {
-            MRM: ["M.R. Maharaz"],
-            SMNS: ["S.M.N. Shahriar"],
-            PA: ["P. Akibuzzaman"],
-            DHMAI: ["H.M.A. Islam"],
+          {
+            type: "conference",
+            memberIds: ["PA", "SMNS", "MAUZ", "MRM", "DHMAI"],
+            highlightForMember: {
+              PA: ["P. Akibuzzaman"],
+              SMNS: ["S.M.N. Shahriar"],
+              MAUZ: ["M.A.U. Zaman"],
+              MRM: ["M.R. Maharaz"],
+              DHMAI: ["H.M.A. Islam"],
+            },
+            text: 'P. Akibuzzaman, S.M.N. Shahriar, M.A.U. Zaman, M.R. Maharaz, H.M.A. Islam, J.T. Maowa, M. Rahman, 2026. "Integration and Validation of Map Data in the ONE Simulator: IoV in Dhaka City Perspective," 2025 28th International Conference on Computer and Information Technology (ICCIT), Cox\'s Bazar, Bangladesh, 2025, pp. 4927-4932, doi:<a href="https://doi.org/10.1109/ICCIT68739.2025.11491083">10.1109/ICCIT68739.2025.11491083</a>.',
           },
-          text: "M.R. Maharaz, F. Ahmad, M.F.H. Dipto, M.M.H. Shafin, S.M.N. Shahriar, P. Akibuzzaman, H.M.A. Islam. \"Emulating Sensor Profile Towards IoT Simulator Development,\" 2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN), Chittagong, Bangladesh, 2026, pp. 1-6, doi: <a href=\"https://doi.org/10.1109/QPAIN69676.2026.11546398\">10.1109/QPAIN69676.2026.11546398</a>.",
-        },
-      ],
-    }, 
+          {
+            type: "conference",
+            memberIds: ["SMNS", "PA", "MAUZ", "MRM", "DHMAI"],
+            highlightForMember: {
+              SMNS: ["S. M. N. Shahriar"],
+              PA: ["P. Akibuzzaman"],
+              MAUZ: ["M. A. U. Zaman"],
+              MRM: ["M. R. Maharaz"],
+              DHMAI: ["H. M. A. Islam"],
+            },
+            text: 'S. M. N. Shahriar, P. Akibuzzaman, M. A. U. Zaman, M. R. Maharaz and H. M. A. Islam, "The Impact of Pedestrian Movement on IoV Performance and Simulation," 2025 28th International Conference on Computer and Information Technology (ICCIT), Cox\'s Bazar, Bangladesh, 2025, pp. 2004-2009, doi:<a href="https://doi.org/10.1109/ICCIT68739.2025.11491296">10.1109/ICCIT68739.2025.11491296</a>.',
+          },
+          {
+            type: "conference",
+            memberIds: ["SFI", "PA", "SMNS", "MRM", "DHMAI"],
+            highlightForMember: {
+              SFI: ["S.F. Islam"],
+              PA: ["P. Akibuzzaman"],
+              SMNS: ["S.M.N. Shahriar"],
+              MRM: ["M.R. Maharaz"],
+              DHMAI: ["H.M.A. Islam"],
+            },
+            text: 'F. Islam, M.H. Ratul, S.F. Islam, A.H. Irani, P. Akibuzzaman, S.M.N. Shahriar, M.R. Maharaz, H.M.A. Islam. "CCBP: Towards Content-Centric Abstraction for Bundle Protocol of DTN Architecture," 2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN), Chittagong, Bangladesh, 2026, pp. 1-6, doi: <a href="https://doi.org/10.1109/QPAIN69676.2026.11545753">10.1109/QPAIN69676.2026.11545753</a>',
+          },
+          {
+            type: "conference",
+            memberIds: ["MIO", "AS", "PA", "SMNS", "MAUZ", "DHMAI", "MRM"],
+            highlightForMember: {
+              MIO: ["M.I. Ohi"],
+              AS: ["A. Sajid"],
+              PA: ["P. Akibuzzaman"],
+              SMNS: ["S.M.N. Shahriar"],
+              MAUZ: ["M.A.U. Zaman"],
+              DHMAI: ["H.M.A. Islam"],
+              MRM: ["M.R. Maharaz"],
+            },
+            text: 'M.I. Ohi, A. Sajid, P. Akibuzzaman, S.M.N. Shahriar, M.A.U. Zaman, H.M.A. Islam, M.R. Maharaz. "Design and Implementation of a Generative Pre-Trained Transformer for Universities of Bangladesh," 2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN), Chittagong, Bangladesh, 2026, pp. 1-6, doi: <a href="https://doi.org/10.1109/QPAIN69676.2026.11545594">10.1109/QPAIN69676.2026.11545594</a>.',
+          },
+          {
+            type: "conference",
+            memberIds: ["MRM", "SMNS", "PA", "DHMAI"],
+            highlightForMember: {
+              MRM: ["M.R. Maharaz"],
+              SMNS: ["S.M.N. Shahriar"],
+              PA: ["P. Akibuzzaman"],
+              DHMAI: ["H.M.A. Islam"],
+            },
+            text: 'M.R. Maharaz, F. Ahmad, M.F.H. Dipto, M.M.H. Shafin, S.M.N. Shahriar, P. Akibuzzaman, H.M.A. Islam. "Emulating Sensor Profile Towards IoT Simulator Development," 2026 IEEE 2nd International Conference on Quantum Photonics, Artificial Intelligence & Networking (QPAIN), Chittagong, Bangladesh, 2026, pp. 1-6, doi: <a href="https://doi.org/10.1109/QPAIN69676.2026.11546398">10.1109/QPAIN69676.2026.11546398</a>.',
+          },
+        ],
+      },
 
-    {
-      year: "2025",
-      items: [
-        {
-          type: "journal",
-          memberIds: ["DHMAI"],
-          highlightForMember: {
-            DHMAI: ["Hasan MA Islam"],
+      {
+        year: "2025",
+        items: [
+          {
+            type: "journal",
+            memberIds: ["DHMAI"],
+            highlightForMember: {
+              DHMAI: ["Hasan MA Islam"],
+            },
+            text: 'Hasan MA Islam, Md Khalid M Khan, M. Rahman, Angon Antu, Md Farhad Billah, Shishir Majumder, Md AI Khan. "Revisiting ONE Simulator in IoV Research: Seeing the Forest Through the Trees." in IEEE Access, vol. 13, pp. 50727-50740, 2025, (Impact Factor: 4.2). doi: <a href="https://doi.org/10.1109/ACCESS.2025.3552026">10.1109/ACCESS.2025.3552026</a>.',
           },
-          text: "Hasan MA Islam, Md Khalid M Khan, M. Rahman, Angon Antu, Md Farhad Billah, Shishir Majumder, Md AI Khan. \"Revisiting ONE Simulator in IoV Research: Seeing the Forest Through the Trees.\" in IEEE Access, vol. 13, pp. 50727-50740, 2025, (Impact Factor: 4.2). doi: <a href=\"https://doi.org/10.1109/ACCESS.2025.3552026\">10.1109/ACCESS.2025.3552026</a>.",
-        },
-//         {
-//         type: "journal",
-//         text: "M. Georgiades, I. Ioannou, H. Islam, F. Ayaz, Y. Hou, and K.-H. Ho, \"Enhanced Vehicular Edge Offloading through SLA-Based Deep Reinforcement Learning and Risk-Aware Bandits,\" submitted to IEEE Transactions on Network and Service Management.",
-// },
-      ],
-    },
+          //         {
+          //         type: "journal",
+          //         text: "M. Georgiades, I. Ioannou, H. Islam, F. Ayaz, Y. Hou, and K.-H. Ho, \"Enhanced Vehicular Edge Offloading through SLA-Based Deep Reinforcement Learning and Risk-Aware Bandits,\" submitted to IEEE Transactions on Network and Service Management.",
+          // },
+        ],
+      },
 
-    {
-      year: "2019",
-      items: [
-        {
-          type: "journal",
-          memberIds: ["DHMAI"],
-          highlightForMember: {
-            DHMAI: ["Islam, H.M.A."],
+      {
+        year: "2019",
+        items: [
+          {
+            type: "journal",
+            memberIds: ["DHMAI"],
+            highlightForMember: {
+              DHMAI: ["Islam, H.M.A."],
+            },
+            text: 'Islam, H.M.A.; Lagutin, D.; Ylä-Jääski, A.; Fotiou, N.; Gurtov, A. "Transparent CoAP Services to IoT Endpoints through ICN Operator Networks," Sensors 2019, 19, 1339, (Impact Factor: 4.0). doi: <a href="https://doi.org/10.3390/s19061339">10.3390/s19061339</a>.',
           },
-          text: "Islam, H.M.A.; Lagutin, D.; Ylä-Jääski, A.; Fotiou, N.; Gurtov, A. \"Transparent CoAP Services to IoT Endpoints through ICN Operator Networks,\" Sensors 2019, 19, 1339, (Impact Factor: 4.0). doi: <a href=\"https://doi.org/10.3390/s19061339\">10.3390/s19061339</a>.",
-        },  
-      ],
-    },
+        ],
+      },
 
-    {
-      year: "2017",
-      items: [
-        {
-          type: "journal",
-          memberIds: ["DHMAI"],
-          highlightForMember: {
-            DHMAI: ["H. M. A. Islam"],
+      {
+        year: "2017",
+        items: [
+          {
+            type: "journal",
+            memberIds: ["DHMAI"],
+            highlightForMember: {
+              DHMAI: ["H. M. A. Islam"],
+            },
+            text: 'H. M. A. Islam, D. Chatzopoulos, D. Lagutin, P. Hui and A. Ylä-Jääski, "Boosting the Performance of Content Centric Networking Using Delay Tolerant Networking Mechanisms," in IEEE Access, vol. 5, pp. 23858-23870, 2017, (Impact Factor: 4.2). doi: <a href="https://doi.org/10.1109/ACCESS.2017.2765379">10.1109/ACCESS.2017.2765379</a>.',
           },
-          text: "H. M. A. Islam, D. Chatzopoulos, D. Lagutin, P. Hui and A. Ylä-Jääski, \"Boosting the Performance of Content Centric Networking Using Delay Tolerant Networking Mechanisms,\" in IEEE Access, vol. 5, pp. 23858-23870, 2017, (Impact Factor: 4.2). doi: <a href=\"https://doi.org/10.1109/ACCESS.2017.2765379\">10.1109/ACCESS.2017.2765379</a>.",
-        },
-        {
-          type: "conference",
-          memberIds: ["DHMAI"],
-          highlightForMember: {
-            DHMAI: ["H. M. A. Islam"],
+          {
+            type: "conference",
+            memberIds: ["DHMAI"],
+            highlightForMember: {
+              DHMAI: ["H. M. A. Islam"],
+            },
+            text: 'H. M. A. Islam, D. Lagutin, A. Lukyanenko, A. Gurtov and A. Ylä-Jääski, "CIDOR: Content distribution and retrieval in disaster networks for public protection," 2017 IEEE 13th International Conference on Wireless and Mobile Computing, Networking and Communications (WiMob), Rome, Italy, 2017, pp. 324-333, doi:<a href="https://doi.org/10.1109/WiMOB.2017.8115834">10.1109/WiMOB.2017.8115834</a>.',
           },
-          text: "H. M. A. Islam, D. Lagutin, A. Lukyanenko, A. Gurtov and A. Ylä-Jääski, \"CIDOR: Content distribution and retrieval in disaster networks for public protection,\" 2017 IEEE 13th International Conference on Wireless and Mobile Computing, Networking and Communications (WiMob), Rome, Italy, 2017, pp. 324-333, doi:<a href=\"https://doi.org/10.1109/WiMOB.2017.8115834\">10.1109/WiMOB.2017.8115834</a>."
-        },
-        {
-          type: "conference",
-          memberIds: ["DHMAI"],
-          highlightForMember: {
-            DHMAI: ["H. M. A. Islam"],
+          {
+            type: "conference",
+            memberIds: ["DHMAI"],
+            highlightForMember: {
+              DHMAI: ["H. M. A. Islam"],
+            },
+            text: 'H. M. A. Islam, D. Lagutin and N. Fotiou, "Observing IoT resources over ICN," 2017 IFIP Networking Conference (IFIP Networking) and Workshops, Stockholm, Sweden, 2017, pp. 1-8, doi: <a href="https://doi.org/10.23919/IFIPNetworking.2017.8264878">10.23919/IFIPNetworking.2017.8264878</a>.',
           },
-          text: "H. M. A. Islam, D. Lagutin and N. Fotiou, \"Observing IoT resources over ICN,\" 2017 IFIP Networking Conference (IFIP Networking) and Workshops, Stockholm, Sweden, 2017, pp. 1-8, doi: <a href=\"https://doi.org/10.23919/IFIPNetworking.2017.8264878\">10.23919/IFIPNetworking.2017.8264878</a>.",
-          
-        },
-        {
-          type: "conference",
-          memberIds: ["DHMAI"],
-          highlightForMember: {
-            DHMAI: ["Islam, H."],
+          {
+            type: "conference",
+            memberIds: ["DHMAI"],
+            highlightForMember: {
+              DHMAI: ["Islam, H."],
+            },
+            text: 'Fotiou, N., Xylomenos, G., Polyzos, G.C., Islam, H., Lagutin, D., Hakala, T. and Hakala, E., 2017, September. ICN Enabling CoAP Extensions for IP-Based IoT Devices. In Proceedings of the 4th ACM Conference on Information-Centric Networking (pp. 218–219). doi: <a href="https://doi.org/10.1145/3125719.3132105">10.1145/3125719.3132105</a>',
           },
-          text: "Fotiou, N., Xylomenos, G., Polyzos, G.C., Islam, H., Lagutin, D., Hakala, T. and Hakala, E., 2017, September. ICN Enabling CoAP Extensions for IP-Based IoT Devices. In Proceedings of the 4th ACM Conference on Information-Centric Networking (pp. 218–219). doi: <a href=\"https://doi.org/10.1145/3125719.3132105\">10.1145/3125719.3132105</a>",
-          
-        },
-      ],
-    },
+        ],
+      },
 
-    {
-      year: "2016",
-      items: [
-        {
-          type: "conference",
-          memberIds: ["DHMAI"],
-          highlightForMember: {
-            DHMAI: ["H. Islam"],
+      {
+        year: "2016",
+        items: [
+          {
+            type: "conference",
+            memberIds: ["DHMAI"],
+            highlightForMember: {
+              DHMAI: ["H. Islam"],
+            },
+            text: 'N. Fotiou, H. Islam, D. Lagutin, T. Hakala and G. C. Polyzos, "CoAP over ICN," 2016 8th IFIP International Conference on New Technologies, Mobility and Security (NTMS), Larnaca, Cyprus, 2016, pp. 1-4, doi:<a href="https://doi.org/10.1109/NTMS.2016.7792438">10.1109/NTMS.2016.7792438</a>.',
           },
-          text: "N. Fotiou, H. Islam, D. Lagutin, T. Hakala and G. C. Polyzos, \"CoAP over ICN,\" 2016 8th IFIP International Conference on New Technologies, Mobility and Security (NTMS), Larnaca, Cyprus, 2016, pp. 1-4, doi:<a href=\"https://doi.org/10.1109/NTMS.2016.7792438\">10.1109/NTMS.2016.7792438</a>.",
-          
-        },
-      ],
-    },
+        ],
+      },
 
-    {
-      year: "2015",
-      items: [
-        {
-          type: "conference",
-          memberIds: ["DHMAI"],
-          highlightForMember: {
-            DHMAI: ["H. M. A. Islam"],
+      {
+        year: "2015",
+        items: [
+          {
+            type: "conference",
+            memberIds: ["DHMAI"],
+            highlightForMember: {
+              DHMAI: ["H. M. A. Islam"],
+            },
+            text: 'H. M. A. Islam, A. Lukyanenko, S. Tarkoma and A. Yla-Jaaski, "Towards disruption tolerant ICN," 2015 IEEE Symposium on Computers and Communication (ISCC), Larnaca, Cyprus, 2015, pp. 212-219, doi:<a href="https://doi.org/10.1109/ISCC.2015.7884893">10.1109/ISCC.2015.7884893</a>.',
           },
-          text: "H. M. A. Islam, A. Lukyanenko, S. Tarkoma and A. Yla-Jaaski, \"Towards disruption tolerant ICN,\" 2015 IEEE Symposium on Computers and Communication (ISCC), Larnaca, Cyprus, 2015, pp. 212-219, doi:<a href=\"https://doi.org/10.1109/ISCC.2015.7884893\">10.1109/ISCC.2015.7884893</a>.",
-          
-        },
-      ],
-    },
+        ],
+      },
 
-    {
-      year: "2009",
-      items: [
-        {
-          type: "conference",
-          memberIds: ["DHMAI"],
-          highlightForMember: {
-            DHMAI: ["A. Islam"],
+      {
+        year: "2009",
+        items: [
+          {
+            type: "conference",
+            memberIds: ["DHMAI"],
+            highlightForMember: {
+              DHMAI: ["A. Islam"],
+            },
+            text: 'T. Afroze, S. Sarkar, A. Islam and A. Rahman, "More stable Ad-hoc on-demand distance vector routing protocol," 2009 4th IEEE Conference on Industrial Electronics and Applications, Xi\'an, China, 2009, pp. 150-155, doi:<a href="https://doi.org/10.1109/ICIEA.2009.5138187">10.1109/ICIEA.2009.5138187</a>.',
           },
-          text: "T. Afroze, S. Sarkar, A. Islam and A. Rahman, \"More stable Ad-hoc on-demand distance vector routing protocol,\" 2009 4th IEEE Conference on Industrial Electronics and Applications, Xi'an, China, 2009, pp. 150-155, doi:<a href=\"https://doi.org/10.1109/ICIEA.2009.5138187\">10.1109/ICIEA.2009.5138187</a>.",
-          
-        },
-      ],
-    },
-  ],
-},
-submittedPublications: {
-  years: [
-    {
-      year: "2026",
-      items: [
-        {
-          type: "conference",
-          memberIds: ["NRA", "MASUM", "MAUZ", "SMNS", "PA", "DMG", "DHMAI"],
-          highlightForMember: {
-            NRA: ["N.R. Aurna"],
-            MASUM: ["Md Masum"],
-            MAUZ: ["M.A.U. Zaman"],
-            SMNS: ["S.M.N. Shahriar"],
-            PA: ["P. Akibuzzaman"],
-            DMG: ["M. Georgiades"],
-            DHMAI: ["H.M.A. Islam"],
+        ],
+      },
+    ],
+  },
+  submittedPublications: {
+    years: [
+      {
+        year: "2026",
+        items: [
+          {
+            type: "conference",
+            memberIds: ["NRA", "MASUM", "MAUZ", "SMNS", "PA", "DMG", "DHMAI"],
+            highlightForMember: {
+              NRA: ["N.R. Aurna"],
+              MASUM: ["Md Masum"],
+              MAUZ: ["M.A.U. Zaman"],
+              SMNS: ["S.M.N. Shahriar"],
+              PA: ["P. Akibuzzaman"],
+              DMG: ["M. Georgiades"],
+              DHMAI: ["H.M.A. Islam"],
+            },
+            text: "N.R. Aurna, Md Masum, M.A.U. Zaman, S.M.N. Shahriar, P. Akibuzzaman, M. Georgiades, H.M.A. Islam. Cross-Tier Routing and Bundle Management in UAV-Assisted Vehicular Delay-Tolerant Networks, 2026. 14th International Conference on Electrical and Computer Engineering (ICECE 2026) [Submitted]",
           },
-          text: "N.R. Aurna, Md Masum, M.A.U. Zaman, S.M.N. Shahriar, P. Akibuzzaman, M. Georgiades, H.M.A. Islam. Cross-Tier Routing and Bundle Management in UAV-Assisted Vehicular Delay-Tolerant Networks, 2026. 14th International Conference on Electrical and Computer Engineering (ICECE 2026) [Submitted]",
-        },
-      ],
-    },
-  ],
-},
+        ],
+      },
+    ],
+  },
   about: {
     banner: "images/banner1.webp",
     title: "Computer Networking and Pervasive Computing Research Group",
