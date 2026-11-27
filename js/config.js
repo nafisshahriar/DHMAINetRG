@@ -260,8 +260,8 @@ function homePage() {
   homepage.innerHTML = `
     <div class="members-page home-team-page">
       <header class="home-intro-banner">
-        <span class="home-eyebrow">DHMAI-NetRG · East West University</span>
-        <h1 class="home-editorial-title">${escapeHtml(websiteData.about?.title || "DHMAI Network Research Group")}</h1>
+        <span class="home-eyebrow">Department of CSE · East West University</span>
+        <h1 class="home-editorial-title">DHMAI Network Research Group</h1>
         <p class="home-editorial-lead">
           Exploring Future Internet Architecture, Information-Centric Networking, lightweight IoT protocols, and edge intelligence.
         </p>

@@ -2074,7 +2074,7 @@ function renderAboutEditor(about) {
 
   const impact = document.createElement("div");
   impact.className = "impact-callout";
-  impact.innerHTML = `<strong>Where this appears:</strong> The Group Title edited here is displayed both in the <strong>Home page header</strong> and on the <strong>About</strong> page.`;
+  impact.innerHTML = `<strong>Where this appears:</strong> Displayed as the main heading and overview on the public <strong>About</strong> page.`;
   stack.append(impact);
 
   const introCard = createFormCard("Group Title, Banner & Mission", "Introduce DHMAI-NetRG and its core research vision.");
