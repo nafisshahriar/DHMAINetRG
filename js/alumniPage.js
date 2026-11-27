@@ -5,9 +5,10 @@ function alumniPage() {
     return;
   }
 
-  const alumni = websiteData.team.researchers.filter(
-    (researcher) => researcher.alumni,
-  );
+  const alumni = [
+    ...(websiteData.team.coDirectors || []),
+    ...websiteData.team.researchers,
+  ].filter((member) => member.alumni);
 
   alumniPageElement.innerHTML = `
     <div class="spacing"></div>

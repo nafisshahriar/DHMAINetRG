@@ -33,6 +33,12 @@ function createComingSoonPage(project) {
 function allUpcomingProjectPages() {
   if (websiteData.upcomingProjects && websiteData.upcomingProjects.length > 0) {
     websiteData.upcomingProjects.forEach(project => {
+      if (!document.getElementById(project.id)) {
+        const page = document.createElement("div");
+        page.id = project.id;
+        page.className = "tabcontent";
+        document.body.append(page);
+      }
       createComingSoonPage(project);
     });
   }

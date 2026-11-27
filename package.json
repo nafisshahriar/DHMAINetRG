@@ -1,0 +1,12 @@
+{
+  "name": "dhmainetrg-site-checks",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "test:php": "php tests/php-smoke.php",
+    "test:live": "node tests/live-performance.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

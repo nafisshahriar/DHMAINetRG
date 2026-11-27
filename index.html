@@ -15,7 +15,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
-    <link rel="icon" href="images/rglogo2.jpg" type="image/png" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
   </head>
 
   <body>
@@ -183,24 +183,31 @@
     <script src="js/certificatespage.js"></script>
     <script>
       // Initialize when DOM is loaded
-      document.addEventListener("DOMContentLoaded", function () {
-        homePage();
-        allMemberPage();
-        publicationsPage();
-        workInProgressPage();
-        alumniPage();
-        aboutPage();
-        allProjectPages();
-        allUpcomingProjectPages();
-        submissionsPage();
-        certificatesPage();
+      document.addEventListener("DOMContentLoaded", async function () {
+        try {
+          await loadWebsiteData();
+          homePage();
+          allMemberPage();
+          publicationsPage();
+          workInProgressPage();
+          alumniPage();
+          aboutPage();
+          allProjectPages();
+          allUpcomingProjectPages();
+          submissionsPage();
+          certificatesPage();
 
-        // Handle initial tab/hash
-        let tab = window.location.hash.replace("#", "") || "homepage";
-        if (document.getElementById(tab)) {
-          openTab(null, tab, false);
-        } else {
-          document.getElementById("homepage").style.display = "block";
+          // Handle initial tab/hash
+          let tab = window.location.hash.replace("#", "") || "homepage";
+          if (document.getElementById(tab)) {
+            openTab(null, tab, false);
+          } else {
+            document.getElementById("homepage").style.display = "block";
+          }
+        } catch (error) {
+          console.error("Site content could not be loaded:", error);
+          document.getElementById("homepage").innerHTML =
+            '<div class="members-page"><h1>Site temporarily unavailable</h1><p>We could not load the site content. Please try again later.</p></div>';
         }
       });
       function togglePubMenu() {
@@ -240,7 +247,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     />
 
-    <link rel="icon" href="images/rglogo2.jpg" type="image/png" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
   </head>
 
   <body>

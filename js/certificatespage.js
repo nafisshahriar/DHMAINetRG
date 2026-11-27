@@ -9,54 +9,13 @@ const CERT_CATEGORIES = {
   other         : { label: "Other",                        color: "#64748b" },
 };
 
-// Data 
-const certificates = [
-  {
-    title     : "The Impact of Pedestrian Movement on IoV Performance and Simulation",
-    event     : "28th International Conference on Computer and Information Technology, IEEE (ICCIT 2025)",
-    recipient : "S. M. Nafis Shahriar, Pulok Akibuzzaman, Md Ashik Uz Zaman, Mahamudur Rahman Maharaz, Hasan Mahmood Aminul Islam",
-    date      : "19–21 December 2025",
-    category  : "appreciation",
-    image     : "images/certificates/844.jpg",
-  },
-  {
-    title     : "Integration and Validation of Map Data in the ONE Simulator: IoV in Dhaka City Perspective. 28th International Conference on Computer and Information Technology",
-    event     : "28th International Conference on Computer and Information Technology, IEEE (ICCIT 2025)",
-    recipient : "Pulok Akibuzzaman, S. M. Nafis Shahriar, Md. Ashik-Uz-Zaman, Mahmudur Rahman Mehraj, Hasan Mahmood Aminul Islam",
-    date      : "19–21 December 2025",
-    category  : "appreciation",
-    image     : "images/certificates/1980.jpg",
-  },
-  {
-    title     : "Design and Implementation of a Generative Pre-Trained Transformer for Universities of Bangladesh.",
-    event     : "2nd International Conference on Quantum Photonics, Artificial Intelligence, and Networking, IEEE (QPAIN 2026)",
-    recipient : "Mahdin Islam Ohi, Abdullah Sajid, Pulok Akibuzzaman, S. M. Nafis Shahriar, Md. Ashik-Uz-Zaman, Hasan Mahmood Aminul Islam, Mahmudur Rahman Mehraj",
-    date      : "16–18 December 2026",
-    category  : "presentation",
-    image     : "images/certificates/4862.jpg",
-  },
-  {
-    title     : "CCBP: Towards Content-Centric Abstraction for Bundle Protocol of DTN Architecture",
-    event     : "2nd International Conference on Quantum Photonics, Artificial Intelligence, and Networking, IEEE (QPAIN 2026)",
-    recipient : "Fayaza Islam, Muin Hossain Ratul, Sadia Fahmida Islam, Pulok Akibuzzaman, S. M. Nafis Shahriar, Mahmudur Rahman Mehraj, Hasan Mahmood Aminul Islam",
-    date      : "16–18 December 2026",
-    category  : "presentation",
-    image     : "images/certificates/4887.jpg",
-  },
-  {
-    title     : "Emulating Sensor Profile Towards IoT Simulator Development",
-    event     : "2nd International Conference on Quantum Photonics, Artificial Intelligence, and Networking, IEEE (QPAIN 2026)",
-    recipient : "Md. Mahamudur Rahman, Faisal Ahmed, Mahir Faysal Haque Dipto, Md. Minhajul Haque Shafin, S. M. Nafis Shahriar, Pulok Akibuzzaman, Dr. Hasan Mahmood Aminul Islam",
-    date      : "16–18 December 2026",
-    category  : "presentation",
-    image     : "images/certificates/4865.png",
-  },
-];
+let certificates = [];
 
 // certificatesPage() 
 function certificatesPage() {
   const container = document.getElementById("CertificatesPage");
   if (!container) return;
+  certificates = websiteData.certificates || [];
 
   // Build unique category list from data
   const usedCats = ["all", ...new Set(certificates.map((c) => c.category))];

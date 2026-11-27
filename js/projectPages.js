@@ -1,10 +1,14 @@
 // Function to get member data by ID
 function getMemberById(memberId) {
   const pi = websiteData.team.principalInvestigator;
+  const coDirectors = websiteData.team.coDirectors || [];
   const advisors = websiteData.team.externalAdvisors;
   const researchers = websiteData.team.researchers;
   
   if (pi.id === memberId) return pi;
+  
+  const coDirector = coDirectors.find(c => c.id === memberId);
+  if (coDirector) return coDirector;
   
   const advisor = advisors.find(a => a.id === memberId);
   if (advisor) return advisor;
@@ -112,7 +116,12 @@ function createProjectDetailPage(project) {
 // Function to generate all project detail pages
 function allProjectPages() {
   websiteData.projects.forEach(project => {
-    console.log("hi");
+    if (!document.getElementById(project.id)) {
+      const page = document.createElement("div");
+      page.id = project.id;
+      page.className = "tabcontent";
+      document.body.append(page);
+    }
     createProjectDetailPage(project);
   });
    

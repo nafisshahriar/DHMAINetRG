@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Site Manager | DHMAI-NetRG</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div id="auth-root"></div>
+    <div id="dashboard" class="dashboard" hidden>
+      <aside class="sidebar">
+        <a class="brand" href="../" aria-label="Return to the public site">
+          <img src="../images/rg_logo.png" alt="" />
+          <span><strong>Site manager</strong><small>DHMAI-NetRG</small></span>
+        </a>
+        <p class="nav-label">CONTENT</p>
+        <nav id="navigation" aria-label="Content sections"></nav>
+        <div class="sidebar-footer">
+          <a href="../" target="_blank" rel="noopener">View public site <span aria-hidden="true">↗</span></a>
+          <button id="logout" class="nav-button">Sign out</button>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">CONTENT MANAGEMENT</p>
+            <h1 id="page-title">Overview</h1>
+          </div>
+          <div class="top-actions">
+            <span id="save-state" class="save-state">All changes saved</span>
+            <button id="export-json" class="button" type="button">Export JSON</button>
+            <button id="save" class="button button-primary">Save changes</button>
+          </div>
+        </header>
+        <div id="workspace" class="workspace"></div>
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+    <script src="admin.js" defer></script>
+  </body>
+</html>
