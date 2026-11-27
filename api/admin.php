@@ -17,10 +17,13 @@ try {
 
     if ($method === 'GET' && $action === 'status') {
         $account = read_json_file(private_file('admin-account.json'));
+        $authenticated = !empty($_SESSION['is_admin']);
         api_reply(200, [
             'ok' => true,
             'setupRequired' => $account === null,
-            'authenticated' => !empty($_SESSION['is_admin']),
+            'authenticated' => $authenticated,
+            'username' => $authenticated && is_array($account) ? ($account['username'] ?? null) : null,
+            'hasBackup' => $authenticated && is_file(private_file('site-content.json.previous.json')),
             'csrfToken' => $_SESSION['csrf_token'] ?? null,
         ]);
     }
@@ -30,9 +33,8 @@ try {
         api_fail(405, 'This request method is not allowed.');
     }
 
-    $payload = request_json();
-
     if ($action === 'setup') {
+        $payload = request_json();
         private_directory();
         $lock = fopen(private_file('setup.lock'), 'c');
         if ($lock === false || !flock($lock, LOCK_EX)) {
@@ -83,6 +85,7 @@ try {
     }
 
     if ($action === 'login') {
+        $payload = request_json();
         if (update_login_attempts(false) >= 5) {
             api_fail(429, 'Too many sign-in attempts. Try again in 15 minutes.');
         }
@@ -98,11 +101,87 @@ try {
         }
 
         update_login_attempts(false);
-        api_reply(200, ['ok' => true, 'csrfToken' => create_admin_session()]);
+        api_reply(200, [
+            'ok' => true,
+            'username' => $account['username'],
+            'hasBackup' => is_file(private_file('site-content.json.previous.json')),
+            'csrfToken' => create_admin_session(),
+        ]);
     }
 
     require_admin();
     require_csrf();
+
+    if ($action === 'upload') {
+        if (!isset($_FILES['image']) || !is_array($_FILES['image'])) {
+            api_fail(400, 'Select an image file to upload.');
+        }
+
+        $file = $_FILES['image'];
+        $errorCode = (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE);
+        if ($errorCode === UPLOAD_ERR_INI_SIZE || $errorCode === UPLOAD_ERR_FORM_SIZE) {
+            api_fail(413, 'The image exceeds the server upload limit (max 2 MiB).');
+        }
+        if ($errorCode !== UPLOAD_ERR_OK) {
+            api_fail(400, 'The image upload did not complete. Please try again.');
+        }
+
+        $size = (int) ($file['size'] ?? 0);
+        if ($size <= 0 || $size > 2 * 1024 * 1024) {
+            api_fail(413, 'Keep uploaded images at or under 2 MiB for fast page loads.');
+        }
+
+        $tmpName = (string) ($file['tmp_name'] ?? '');
+        if ($tmpName === '' || !is_uploaded_file($tmpName)) {
+            api_fail(400, 'Invalid uploaded image.');
+        }
+
+        $imageInfo = @getimagesize($tmpName);
+        $webpType = defined('IMAGETYPE_WEBP') ? IMAGETYPE_WEBP : 18;
+        $allowedTypes = [
+            $webpType => 'webp',
+            IMAGETYPE_PNG => 'png',
+            IMAGETYPE_JPEG => 'jpg',
+            IMAGETYPE_GIF => 'gif',
+        ];
+        $imageType = is_array($imageInfo) ? ($imageInfo[2] ?? 0) : 0;
+        if (!isset($allowedTypes[$imageType])) {
+            api_fail(415, 'Only WebP, PNG, JPG, and GIF images are supported.');
+        }
+        $extension = $allowedTypes[$imageType];
+
+        $originalBase = pathinfo((string) ($file['name'] ?? ''), PATHINFO_FILENAME);
+        $safeBase = strtolower(trim((string) preg_replace('/[^A-Za-z0-9_-]+/', '-', $originalBase), '-_'));
+        if ($safeBase === '') {
+            $safeBase = 'upload-' . date('Ymd-His');
+        }
+        $safeBase = substr($safeBase, 0, 64);
+
+        $imagesDir = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'images';
+        if (!is_dir($imagesDir) && !mkdir($imagesDir, 0755, true) && !is_dir($imagesDir)) {
+            throw new RuntimeException('The images directory could not be accessed.');
+        }
+
+        $finalName = $safeBase . '.' . $extension;
+        $counter = 2;
+        while (file_exists($imagesDir . DIRECTORY_SEPARATOR . $finalName)) {
+            $finalName = $safeBase . '-' . $counter . '.' . $extension;
+            $counter += 1;
+        }
+
+        $destination = $imagesDir . DIRECTORY_SEPARATOR . $finalName;
+        if (!move_uploaded_file($tmpName, $destination)) {
+            throw new RuntimeException('Uploaded image could not be saved to images/.');
+        }
+        @chmod($destination, 0644);
+
+        api_reply(201, [
+            'ok' => true,
+            'path' => 'images/' . $finalName,
+        ]);
+    }
+
+    $payload = request_json();
 
     if ($action === 'logout') {
         $_SESSION = [];
@@ -118,7 +197,50 @@ try {
 
         write_json_file(private_file('site-content.json'), $content, true);
         record_seed_baseline();
-        api_reply(200, ['ok' => true]);
+        api_reply(200, [
+            'ok' => true,
+            'hasBackup' => is_file(private_file('site-content.json.previous.json')),
+        ]);
+    }
+
+    if ($action === 'restore') {
+        $backupPath = private_file('site-content.json.previous.json');
+        $previous = read_json_file($backupPath);
+        if ($previous === null || !valid_site_content($previous)) {
+            api_fail(404, 'No valid previous backup is available to restore.');
+        }
+
+        write_json_file(private_file('site-content.json'), $previous, true);
+        record_seed_baseline();
+        api_reply(200, [
+            'ok' => true,
+            'data' => $previous,
+            'hasBackup' => true,
+        ]);
+    }
+
+    if ($action === 'password') {
+        $accountPath = private_file('admin-account.json');
+        $account = read_json_file($accountPath);
+        if ($account === null) {
+            api_fail(404, 'Admin account is not configured.');
+        }
+
+        $currentPassword = $payload['currentPassword'] ?? '';
+        $newPassword = $payload['newPassword'] ?? '';
+        if (!is_string($currentPassword) || !password_verify($currentPassword, (string) $account['passwordHash'])) {
+            api_fail(401, 'Your current password is incorrect.');
+        }
+        if (!is_string($newPassword) || strlen($newPassword) < 12 || strlen($newPassword) > 1024) {
+            api_fail(400, 'Choose a new password with at least 12 characters.');
+        }
+
+        $account['passwordHash'] = password_hash($newPassword, PASSWORD_DEFAULT);
+        write_json_file($accountPath, $account);
+        api_reply(200, [
+            'ok' => true,
+            'csrfToken' => create_admin_session(),
+        ]);
     }
 
     api_fail(400, 'Unknown admin action.');

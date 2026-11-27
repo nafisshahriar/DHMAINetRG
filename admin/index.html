@@ -13,13 +13,15 @@
       <aside class="sidebar">
         <a class="brand" href="../" aria-label="Return to the public site">
           <img src="../images/rg_logo.png" alt="" />
-          <span><strong>Site manager</strong><small>DHMAI-NetRG</small></span>
+          <span>
+            <strong>Site manager</strong>
+            <small id="admin-user-label">DHMAI-NetRG</small>
+          </span>
         </a>
-        <p class="nav-label">CONTENT</p>
         <nav id="navigation" aria-label="Content sections"></nav>
         <div class="sidebar-footer">
           <a href="../" target="_blank" rel="noopener">View public site <span aria-hidden="true">↗</span></a>
-          <button id="logout" class="nav-button">Sign out</button>
+          <button id="logout" class="nav-button" type="button">Sign out</button>
         </div>
       </aside>
       <main class="main">
@@ -30,8 +32,10 @@
           </div>
           <div class="top-actions">
             <span id="save-state" class="save-state">All changes saved</span>
-            <button id="export-json" class="button" type="button">Export JSON</button>
-            <button id="save" class="button button-primary">Save changes</button>
+            <input id="import-json-input" type="file" accept=".json,application/json" hidden />
+            <button id="import-json" class="button" type="button" title="Load a site-content.json file into the editor">Import JSON</button>
+            <button id="export-json" class="button" type="button" title="Download live content as site-content.json">Export JSON</button>
+            <button id="save" class="button button-primary" type="button" title="Publish changes (Ctrl+S)">Save changes</button>
           </div>
         </header>
         <div id="workspace" class="workspace"></div>

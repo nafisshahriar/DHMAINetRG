@@ -55,9 +55,12 @@ permissions and PHP error log; do not make private storage publicly readable.
   category and image path.
 - **About and contact:** Update the research group description, domains,
   academic profile links, and contact details.
-- **Images:** Upload image files to the website's `images` directory using
-  cPanel File Manager or another trusted deployment method, then enter a
-  relative path such as `images/new-member.webp`.
+- **Images:** Upload WebP, PNG, JPG, or GIF images (up to 2 MiB) directly from
+  any image/banner field in `/admin/`, or upload files to the `images/` folder
+  via cPanel/Git and enter a relative path such as `images/new-member.webp`.
+- **Reordering, Backup & Account Security:** Reorder records with `↑ Up` / `↓ Down`,
+  duplicate entries, import/export `site-content.json`, restore the previous
+  saved backup, or change the administrator password under **Security & backup**.
 
 The initial content is supplied by `data/site-content.json`. After first-time
 setup, the live version is stored outside the public directory. Deploying code,

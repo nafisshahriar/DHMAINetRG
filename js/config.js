@@ -1,62 +1,142 @@
+var websiteData = null;
+var previousTabId = "homepage";
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function closeSidebar() {
+  const sidebar = document.getElementById("tabs");
+  if (sidebar) sidebar.classList.remove("show");
+}
+
 function toggleSidebar() {
-  document.getElementById("tabs").classList.toggle("show");
-  document.addEventListener("click", function (event) {
-    const sidebar = document.getElementById("tabs");
-    const hamburger = document.getElementById("hamburger");
-    // Only run on mobile
-    if (window.innerWidth <= 768) {
-      if (
-        sidebar.classList.contains("show") &&
-        !sidebar.contains(event.target) &&
-        !hamburger.contains(event.target)
-      ) {
-        sidebar.classList.remove("show");
-      }
+  const sidebar = document.getElementById("tabs");
+  if (sidebar) sidebar.classList.toggle("show");
+}
+
+function togglePubMenu(forceOpen) {
+  const menu = document.getElementById("pubMenu");
+  const button = document.getElementById("publicationsMenuButton");
+  if (!menu) return;
+
+  const shouldOpen =
+    typeof forceOpen === "boolean"
+      ? forceOpen
+      : !menu.classList.contains("open");
+
+  menu.classList.toggle("open", shouldOpen);
+  if (button) {
+    button.setAttribute("aria-expanded", String(shouldOpen));
+  }
+}
+
+function resolveNavHighlightTab(tabName) {
+  if (
+    [
+      "homepage",
+      "ListPub",
+      "ListSub",
+      "WorkinProg",
+      "CertificatesPage",
+      "AlumniPage",
+      "AboutPage",
+    ].includes(tabName)
+  ) {
+    return tabName;
+  }
+
+  if (websiteData) {
+    const isProject =
+      (websiteData.projects || []).some((p) => p.id === tabName) ||
+      (websiteData.upcomingProjects || []).some((p) => p.id === tabName);
+    if (isProject) return "WorkinProg";
+
+    const allMembers = [
+      websiteData.team.principalInvestigator,
+      ...(websiteData.team.coDirectors || []),
+      ...(websiteData.team.externalAdvisors || []),
+      ...(websiteData.team.researchers || []),
+    ].filter(Boolean);
+    const member = allMembers.find((m) => m.id === tabName);
+    if (member) {
+      return member.alumni ? "AlumniPage" : "homepage";
     }
-  });
+  }
+
+  return null;
 }
 
 function openTab(evt, tabName, pushState = true) {
-  var i, tabcontent, tablinks;
-  tabcontent = document.getElementsByClassName("tabcontent");
+  const target = document.getElementById(tabName);
+  if (!target) return;
 
-  // Save scroll position for current tab before switching
+  const currentActive = document.querySelector(".tabcontent.active");
+  if (currentActive && currentActive.id !== tabName) {
+    previousTabId = currentActive.id;
+  }
+
   history.replaceState(
-    Object.assign({}, history.state, { scrollY: window.scrollY }),
+    Object.assign({}, history.state, {
+      tab: currentActive ? currentActive.id : tabName,
+      scrollY: window.scrollY,
+    }),
     "",
     window.location.hash || "",
   );
 
-  // Always scroll to top when switching tab normally
-  if (pushState) {
-    window.scrollTo({ top: 0, behavior: "instant" });
+  const tabcontent = document.getElementsByClassName("tabcontent");
+  for (let i = 0; i < tabcontent.length; i += 1) {
+    tabcontent[i].style.display = "none";
+    tabcontent[i].classList.remove("active");
   }
 
-  for (i = 0; i < tabcontent.length; i++) {
-    tabcontent[i].style.display = "none";
+  const tablinks = document.getElementsByClassName("tablinks");
+  for (let i = 0; i < tablinks.length; i += 1) {
+    tablinks[i].classList.remove("active");
   }
-  tablinks = document.getElementsByClassName("tablinks");
-  for (i = 0; i < tablinks.length; i++) {
-    tablinks[i].className = tablinks[i].className.replace(" active", "");
+
+  target.style.display = "block";
+  target.classList.add("active");
+
+  const navTab = resolveNavHighlightTab(tabName);
+  const matchingBtn = navTab
+    ? document.querySelector(`#tabs .tablinks[data-tab="${navTab}"]`)
+    : null;
+
+  if (matchingBtn) {
+    matchingBtn.classList.add("active");
+  } else if (
+    evt &&
+    evt.currentTarget &&
+    evt.currentTarget.classList?.contains("tablinks")
+  ) {
+    evt.currentTarget.classList.add("active");
   }
-  document.getElementById(tabName).style.display = "block";
-  if (evt && evt.currentTarget) {
-    evt.currentTarget.className += " active";
+
+  if (tabName === "ListPub" || tabName === "ListSub") {
+    togglePubMenu(true);
   }
-  // Only push state if not handling popstate
+
+  closeSidebar();
+
   if (pushState) {
-    history.pushState({ tab: tabName }, "", "#" + tabName);
+    history.pushState({ tab: tabName, scrollY: 0 }, "", "#" + tabName);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 }
 
 window.addEventListener("popstate", function (event) {
-  let tab =
+  const tab =
     (event.state && event.state.tab) ||
     window.location.hash.replace("#", "") ||
     "homepage";
   if (document.getElementById(tab)) {
-    openTab(null, tab, false); // Show tab even if no button found
-    // Restore previous scroll position if available
+    openTab(null, tab, false);
     setTimeout(function () {
       window.scrollTo({
         top: (event.state && event.state.scrollY) || 0,
@@ -66,185 +146,207 @@ window.addEventListener("popstate", function (event) {
   }
 });
 
-// Function to create member card
-function createMemberCard(member, onClick = true) {
-  const clickable = onClick
-    ? `onclick="openTab(event, '${member.id}')" style="cursor: pointer;"`
-    : "";
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    closeSidebar();
+  }
+});
 
-  const badges = member.badges
-    ? member.badges
-        .map(
-          (badge) =>
-            `<div class="member-role"><mark style="background-color:${badge.color}; color: white; padding: 0.1em 0.3em 0.1em 0.25em; border-radius: 0.25rem;">${badge.text}</mark></div>`,
-        )
-        .join("")
-    : "";
+window.addEventListener(
+  "scroll",
+  function () {
+    const btn = document.getElementById("backToTop");
+    if (btn) {
+      btn.classList.toggle("visible", window.scrollY > 420);
+    }
+  },
+  { passive: true },
+);
 
-  const institution = member.institution
-    ? `<div class="member-role">${member.institution}</div>`
-    : "";
-
-  return `
-        <div class="member-card">
-            <div ${clickable}>
-                <img src="${member.image}" alt="${member.name}">
-                <div class="member-name">${member.name}</div>
-            </div>
-            <div class="member-role">${member.role}</div>
-            ${institution}
-            ${badges}
-            <div class="member-links">
-                <a href="mailto:${member.email}" target="_blank" rel="noopener"><i class="fas fa-envelope"></i></a>
-                ${member.scholar ? `<a href="${member.scholar}" target="_blank" rel="noopener"><i class="fa-brands fa-google-scholar"></i></a>` : ""}
-                ${member.github ? `<a href="${member.github}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i></a>` : ""}
-                ${member.linkedin ? `<a href="${member.linkedin}" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i></a>` : ""}
-                ${member.website ? `<a href="${member.website}" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i></a>` : ""}
-            </div>
-        </div>
-    `;
+function badgePillStyle(hexColor) {
+  const clean = String(hexColor || "").trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(clean)) {
+    return `background-color: ${clean}18; color: ${clean}; border: 1px solid ${clean}3d;`;
+  }
+  return `background-color: var(--brand-50); color: var(--brand-700); border: 1px solid var(--brand-100);`;
 }
 
-// Function to homepage
-// function homePage() {
-//   const homepage = document.getElementById("homepage");
-//   if (!homepage) return;
+function createMemberCard(member, onClick = true) {
+  const clickable = onClick
+    ? `onclick="openTab(event, '${escapeHtml(member.id)}')" style="cursor: pointer;" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTab(event,'${escapeHtml(member.id)}');}"`
+    : "";
 
-//   const pi = websiteData.team.principalInvestigator;
-//   const advisors = websiteData.team.externalAdvisors;
-//   const researchers = websiteData.team.researchers;
+  const badges =
+    member.badges && member.badges.length > 0
+      ? `<div class="member-badges">${member.badges
+          .map(
+            (badge) =>
+              `<span class="member-badge-pill" style="${badgePillStyle(badge.color)}">${escapeHtml(badge.text)}</span>`,
+          )
+          .join("")}</div>`
+      : "";
 
-//   homepage.innerHTML = `
-//         <div class="spacing"></div>
-//         <div class="members-page">
-//             <h1 class="section-title" style="color:#2c50b1;">Meet the Team</h1>
+  const institution = member.institution
+    ? `<div class="member-role">${escapeHtml(member.institution)}</div>`
+    : "";
 
-//             <h2 class="subsection-title">Principal Investigator</h2>
-//             <br>
-//             <div class="member-group">
-//                 ${createMemberCard(pi)}
-//             </div>
+  const searchTokens = [
+    member.name,
+    member.role,
+    member.institution,
+    ...(member.badges || []).map((b) => b.text),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
 
-//             <br>
-//             <h2 class="subsection-title">External Advisor</h2>
-//             <br>
-//             <div class="member-group">
-//                 ${advisors.map((advisor) => createMemberCard(advisor)).join("")}
-//             </div>
-
-//             <br>
-//             <h2 class="subsection-title">Researchers</h2>
-//             <br>
-//             <div class="member-group">
-//                 ${researchers
-//                   .filter((r) => !r.hideFromHome)
-//                   .map((researcher) => createMemberCard(researcher))
-//                   .join("")}
-//             </div>
-//         </div>
-//     `;
-// }
-
-function homePage() {
-  const homepage = document.getElementById("homepage");
-
-  if (!homepage) {
-    return;
-  }
-
-  const pi = websiteData.team.principalInvestigator;
-  const cd = websiteData.team.coDirectors || [];
-  const advisors = websiteData.team.externalAdvisors;
-  const researchers = websiteData.team.researchers;
-
-  homepage.innerHTML = `
-    <div class="spacing"></div>
-
-    <div class="members-page home-team-page">
-
-      <h1 class="section-title">
-        Meet the Team
-      </h1>
-
-      <section class="team-section">
-        <h2 class="subsection-title">
-          Principal Investigator
-        </h2>
-
-        <div class="member-group member-group-principal">
-          ${createMemberCard(pi)}
-        </div>
-        <br>
-      </section>
-     
-      <section class="team-section">
-        <h2 class="subsection-title">
-          External Advisor
-        </h2>
-        <br>
-        <div class="member-group member-group-advisors">
-          ${advisors.map((advisor) => createMemberCard(advisor)).join("")}
-        </div>
-        <br>
-      </section>
-
-      <section class="team-section">
-        <h2 class="subsection-title">
-          Co-Directors
-        </h2>
-        <br>
-        <div class="member-group member-group-co-directors">
-          ${cd
-            .filter(
-              (coDirector) =>
-                !coDirector.hideFromHome && !coDirector.alumni,
-            )
-            .map((coDirector) => createMemberCard(coDirector))
-            .join("")}
-        </div>
-        <br>
-      </section>
-
-
-      <section class="team-section">
-        <h2 class="subsection-title">
-          Researchers
-        </h2>
-        <br>
-        <div class="member-group member-group-researchers">
-          ${researchers
-            .filter(
-              (researcher) => !researcher.hideFromHome && !researcher.alumni,
-            )
-            .map((researcher) => createMemberCard(researcher))
-            .join("")}
-        </div>
-      </section>
-
+  return `
+    <div class="member-card" data-member-search="${escapeHtml(searchTokens)}">
+      <div class="member-card-trigger" ${clickable}>
+        <img src="${escapeHtml(member.image)}" alt="${escapeHtml(member.name)}" loading="lazy">
+        <div class="member-name">${escapeHtml(member.name)}</div>
+      </div>
+      <div class="member-role">${escapeHtml(member.role)}</div>
+      ${institution}
+      ${badges}
+      <div class="member-links">
+        ${member.email ? `<a href="mailto:${escapeHtml(member.email)}" title="Email ${escapeHtml(member.name)}" aria-label="Email ${escapeHtml(member.name)}"><i class="fas fa-envelope"></i></a>` : ""}
+        ${member.scholar ? `<a href="${escapeHtml(member.scholar)}" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fa-brands fa-google-scholar"></i></a>` : ""}
+        ${member.github ? `<a href="${escapeHtml(member.github)}" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>` : ""}
+        ${member.linkedin ? `<a href="${escapeHtml(member.linkedin)}" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>` : ""}
+        ${member.website ? `<a href="${escapeHtml(member.website)}" target="_blank" rel="noopener" title="Website" aria-label="Website"><i class="fa-solid fa-globe"></i></a>` : ""}
+      </div>
     </div>
   `;
 }
 
-// Function to create project list
+function filterHomeMembers(query) {
+  const normalized = String(query || "").trim().toLowerCase();
+  const sections = document.querySelectorAll("#homepage .team-section");
+  let totalVisible = 0;
+
+  sections.forEach((section) => {
+    const cards = section.querySelectorAll(".member-card");
+    let sectionVisible = 0;
+    cards.forEach((card) => {
+      const haystack = card.getAttribute("data-member-search") || "";
+      const match = !normalized || haystack.includes(normalized);
+      card.style.display = match ? "" : "none";
+      if (match) sectionVisible += 1;
+    });
+    section.style.display = sectionVisible > 0 ? "" : "none";
+    totalVisible += sectionVisible;
+  });
+
+  const emptyEl = document.getElementById("homeMemberEmpty");
+  if (emptyEl) {
+    emptyEl.style.display = totalVisible === 0 ? "block" : "none";
+  }
+}
+
+function homePage() {
+  const homepage = document.getElementById("homepage");
+  if (!homepage) return;
+
+  const pi = websiteData.team.principalInvestigator;
+  const cd = (websiteData.team.coDirectors || []).filter(
+    (coDirector) => !coDirector.hideFromHome && !coDirector.alumni,
+  );
+  const advisors = websiteData.team.externalAdvisors || [];
+  const activeResearchers = (websiteData.team.researchers || []).filter(
+    (researcher) => !researcher.hideFromHome && !researcher.alumni,
+  );
+
+  homepage.innerHTML = `
+    <div class="members-page home-team-page">
+      <header class="home-intro-banner">
+        <span class="home-eyebrow">DHMAI-NetRG · East West University</span>
+        <h1 class="home-editorial-title">${escapeHtml(websiteData.about?.title || "DHMAI Network Research Group")}</h1>
+        <p class="home-editorial-lead">
+          Exploring Future Internet Architecture, Information-Centric Networking, lightweight IoT protocols, and edge intelligence.
+        </p>
+      </header>
+
+      <div class="team-directory-bar" id="teamDirectoryHeading">
+        <h2 class="section-title section-title-accent">Meet the Team</h2>
+        <div class="search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="search"
+            id="homeMemberSearch"
+            placeholder="Search team members…"
+            aria-label="Filter team members"
+            oninput="filterHomeMembers(this.value)"
+          />
+        </div>
+      </div>
+
+      <section class="team-section">
+        <div class="team-section-header">
+          <h3 class="subsection-title">Principal Investigator</h3>
+        </div>
+        <div class="member-group member-group-principal">
+          ${createMemberCard(pi)}
+        </div>
+      </section>
+
+      <section class="team-section">
+        <div class="team-section-header">
+          <h3 class="subsection-title">External Advisors</h3>
+        </div>
+        <div class="member-group member-group-advisors">
+          ${advisors.map((advisor) => createMemberCard(advisor)).join("")}
+        </div>
+      </section>
+
+      ${
+        cd.length > 0
+          ? `
+        <section class="team-section">
+          <div class="team-section-header">
+            <h3 class="subsection-title">Co-Directors</h3>
+          </div>
+          <div class="member-group member-group-co-directors">
+            ${cd.map((coDirector) => createMemberCard(coDirector)).join("")}
+          </div>
+        </section>
+      `
+          : ""
+      }
+
+      <section class="team-section">
+        <div class="team-section-header">
+          <h3 class="subsection-title">Researchers</h3>
+        </div>
+        <div class="member-group member-group-researchers">
+          ${activeResearchers.map((researcher) => createMemberCard(researcher)).join("")}
+        </div>
+      </section>
+
+      <div id="homeMemberEmpty" class="filter-empty-state" style="display: none;">
+        No team members match your search.
+      </div>
+    </div>
+  `;
+}
+
 function createProjectList(projects) {
   return projects
     .map((projectId) => {
       const project = websiteData.projects.find((p) => p.id === projectId);
       if (!project) return "";
-      console.log("project : ", project.status);
 
       const status = project.status
         ? project.status
             .map(
               (st) =>
-                `<mark style="background-color:${st.color}; color: white; padding: 0.1em 0.3em 0.1em 0.25em; margin-left: 0.5em; border-radius: 0.25rem;">${st.text}</mark>`,
+                `<span class="member-badge-pill" style="margin-left: 0.5rem; ${badgePillStyle(st.color)}">${escapeHtml(st.text)}</span>`,
             )
             .join("")
         : "";
 
-      return `<li onclick="openTab(event, '${project.id}')" style="cursor: pointer;"><strong><u>${project.name}:</u> ${project.shortDescription}</strong>${status}</li>`;
+      return `<li class="profile-project-item" onclick="openTab(event, '${escapeHtml(project.id)}')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTab(event,'${escapeHtml(project.id)}');}"><strong><u>${escapeHtml(project.name)}:</u></strong> ${escapeHtml(project.shortDescription)}${status}</li>`;
     })
-
     .join("");
 }
 
@@ -258,115 +360,131 @@ function getProjectsForMember(memberId) {
     .map((project) => project.id);
 }
 
-// Function to individual member detail page
-function memberDetailPage(member) {
-  let detailPage = document.getElementById(member.id);
-  if (!detailPage) {
-    detailPage = document.createElement("div");
-    detailPage.id = member.id;
-    detailPage.className = "tabcontent";
-    document.body.appendChild(detailPage);
+function ensurePageContainer(pageId) {
+  let page = document.getElementById(pageId);
+  if (!page) {
+    page = document.createElement("div");
+    page.id = pageId;
+    page.className = "tabcontent";
+    const host = document.getElementById("site-content") || document.body;
+    host.appendChild(page);
   }
+  return page;
+}
 
-  const isPrincipal = member.id === "DHMAI";
-  const isAdvisor = ["DRI", "DMG"].includes(member.id);
+function memberDetailPage(member) {
+  const detailPage = ensurePageContainer(member.id);
+
+  const isPrincipal = member.id === websiteData.team.principalInvestigator?.id;
+  const isAdvisor = (websiteData.team.externalAdvisors || []).some(
+    (advisor) => advisor.id === member.id,
+  );
   const isCoDirector = (websiteData.team.coDirectors || []).some(
     (coDirector) => coDirector.id === member.id,
   );
 
-  let roleTitle = "Research Assistant";
+  let roleTitle = member.alumni ? "Alumni Researcher" : "Research Assistant";
   if (isPrincipal) roleTitle = "Principal Investigator";
   else if (isAdvisor) roleTitle = "External Advisor";
   else if (isCoDirector) roleTitle = "Co-Director";
 
-  const badges = member.badges
-    ? member.badges
-        .map(
-          (badge) =>
-            `<div class="member-role"><mark style="background-color:${badge.color}; color: white; padding: 0.1em 0.3em 0.1em 0.25em; border-radius: 0.25rem;">${badge.text}</mark></div>`,
-        )
-        .join("")
-    : "";
+  const backTarget = member.alumni ? "AlumniPage" : "homepage";
+  const backLabel = member.alumni ? "Back to Alumni" : "Back to Team";
 
-  const institution = member.institution
-    ? `<div class="member-role">${member.institution}</div>`
-    : "";
+  const badges =
+    member.badges && member.badges.length > 0
+      ? `<div class="member-badges">${member.badges
+          .map(
+            (badge) =>
+              `<span class="member-badge-pill" style="${badgePillStyle(badge.color)}">${escapeHtml(badge.text)}</span>`,
+          )
+          .join("")}</div>`
+      : "";
 
   const memberProjects = getProjectsForMember(member.id);
   const projectsSection =
     memberProjects.length > 0
       ? `
-        <h3 style="color: #2c50b1;" class="subsection-title">📚 ${isPrincipal || isAdvisor ? "Current Projects" + (isAdvisor ? " with DHMAINetRG" : "") : "Projects"}:</h3>
-        <ul>
+        <div class="profile-detail-block">
+          <h3>${isPrincipal || isAdvisor ? "Current Projects" + (isAdvisor ? " with DHMAINetRG" : "") : "Research Projects"}</h3>
+          <ul class="profile-list">
             ${createProjectList(memberProjects)}
-        </ul>
-        <br>
-    `
+          </ul>
+        </div>
+      `
       : "";
 
   const experienceSection =
     member.experience && member.experience.length > 0
       ? `
-        <h3 style="color: #2c50b1;" class="subsection-title">💼 Professional Experience:</h3>
-        <ul>
+        <div class="profile-detail-block">
+          <h3>Professional &amp; Academic Experience</h3>
+          <ul class="profile-list">
             ${member.experience.map((exp) => `<li>${exp}</li>`).join("")}
-        </ul>
-        <br>
-    `
+          </ul>
+        </div>
+      `
       : "";
 
   const recognitionsSection =
     member.recognitions && member.recognitions.length > 0
       ? `
-        <h3 style="color: #2c50b1;" class="subsection-title">🏆 Recognitions:</h3>
-        <ul>
+        <div class="profile-detail-block">
+          <h3>Recognitions</h3>
+          <ul class="profile-list">
             ${member.recognitions.map((rec) => `<li>${rec}</li>`).join("")}
-        </ul>
-        <br>
-    `
+          </ul>
+        </div>
+      `
       : "";
 
   const publicationsSection = `
-  <h3 style="color: #2c50b1;" class="subsection-title">
-    📄 Publications:
-  </h3>
-
-  <div class="papers" data-member-id="${member.id}"></div>
-`;
+    <div class="profile-detail-block">
+      <h3>Publications</h3>
+      <div class="papers" data-member-id="${escapeHtml(member.id)}"></div>
+    </div>
+  `;
 
   detailPage.innerHTML = `
-        <div class="spacing"></div>
-        <div class="members-page">
-            <h2 class="subsection-title" style="color: #2c50b1;">${roleTitle}</h2>
-            <br>
-            <div class="member-group">
-                <div class="member-card">
-                    <img src="${member.image}" alt="${member.name}">
-                    <div class="member-name">${member.name}</div>
-                    <div class="member-role">${member.role}</div>
-                    ${institution}
-                    ${badges}
-                    <div class="member-links">
-                        <a href="mailto:${member.email}"><i class="fas fa-envelope"></i></a>
-                        ${member.scholar ? `<a href="${member.scholar}"><i class="fa-brands fa-google-scholar"></i></a>` : ""}
-                        ${member.github ? `<a href="${member.github}"><i class="fa-brands fa-github"></i></a>` : ""}
-                        ${member.linkedin ? `<a href="${member.linkedin}"><i class="fa-brands fa-linkedin"></i></a>` : ""}
-                        ${member.website ? `<a href="${member.website}"><i class="fa-solid fa-globe"></i></a>` : ""}
-                    </div>
-                </div>
-            </div>
+    <div class="members-page">
+      <div class="page-back-bar">
+        <button type="button" class="back-nav-btn" onclick="openTab(event, '${backTarget}')">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>${backLabel}</span>
+        </button>
+      </div>
 
-            <br>
-            <p style="text-align: left;">${member.bio || ""}</p>
-
-            <div class="manual-section" style="text-align: left; max-width: 95vw; margin: 2em auto; background: #f8f9fa; border-radius: 8px; padding: 2em; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-                ${projectsSection}
-                ${experienceSection}
-                ${recognitionsSection}
-                ${publicationsSection}
-            </div>
+      <section class="profile-hero-card">
+        <div class="profile-avatar-wrap">
+          <img src="${escapeHtml(member.image)}" alt="${escapeHtml(member.name)}">
         </div>
-    `;
+        <div class="profile-hero-info">
+          <span class="profile-eyebrow">${escapeHtml(roleTitle)}</span>
+          <h1>${escapeHtml(member.name)}</h1>
+          <div class="profile-subtitle">
+            ${escapeHtml(member.role)}${member.institution ? ` · ${escapeHtml(member.institution)}` : ""}
+          </div>
+          ${badges}
+          <div class="member-links">
+            ${member.email ? `<a href="mailto:${escapeHtml(member.email)}" title="Email"><i class="fas fa-envelope"></i></a>` : ""}
+            ${member.scholar ? `<a href="${escapeHtml(member.scholar)}" target="_blank" rel="noopener" title="Google Scholar"><i class="fa-brands fa-google-scholar"></i></a>` : ""}
+            ${member.github ? `<a href="${escapeHtml(member.github)}" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github"></i></a>` : ""}
+            ${member.linkedin ? `<a href="${escapeHtml(member.linkedin)}" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>` : ""}
+            ${member.website ? `<a href="${escapeHtml(member.website)}" target="_blank" rel="noopener" title="Website"><i class="fa-solid fa-globe"></i></a>` : ""}
+          </div>
+        </div>
+      </section>
+
+      ${member.bio ? `<div class="profile-bio-card">${member.bio}</div>` : ""}
+
+      <div class="profile-sections-stack">
+        ${projectsSection}
+        ${experienceSection}
+        ${recognitionsSection}
+        ${publicationsSection}
+      </div>
+    </div>
+  `;
 }
 
 function loadPapers() {
@@ -398,7 +516,7 @@ function loadPapers() {
     );
 
     if (filtered.length === 0) {
-      container.innerHTML = "<p>No publications yet</p>";
+      container.innerHTML = `<p style="color: var(--slate-500); font-size: 0.92rem;">No publications listed yet.</p>`;
       return;
     }
 
@@ -408,12 +526,12 @@ function loadPapers() {
       byYear[paper.year].push(paper);
     });
 
-    const sortedYears = Object.keys(byYear).sort((a, b) => b - a);
+    const sortedYears = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
     let html = "";
     let counter = 1;
 
     sortedYears.forEach((year) => {
-      html += `<h4 style="margin-top:1em;">${year} :</h4><ul>`;
+      html += `<h4 style="margin: 1.15rem 0 0.45rem; color: var(--brand-800); font-size: 0.92rem; font-weight: 700;">${escapeHtml(year)}</h4><ul class="profile-list">`;
       byYear[year].forEach((paper) => {
         let text = paper.text;
         const member = membersById.get(memberId);
@@ -425,11 +543,17 @@ function loadPapers() {
           text = text.replaceAll(name, `<strong>${name}</strong>`);
         });
 
+        const typePill = paper.submitted
+          ? `<span class="paper-type-pill paper-type-review">Under Review</span>`
+          : paper.type === "journal"
+            ? `<span class="paper-type-pill paper-type-journal">Journal</span>`
+            : `<span class="paper-type-pill paper-type-conference">Conference</span>`;
+
         const submissionLabel =
           paper.submitted && !/\[(submitted|under review)\]/i.test(paper.text)
             ? " <em>[Under Review]</em>"
             : "";
-        html += `<li>[${counter++}] ${text}${submissionLabel}</li>`;
+        html += `<li><strong style="color: var(--brand-700); margin-right: 0.35rem;">[${counter++}]</strong> ${typePill}${text}${submissionLabel}</li>`;
       });
       html += "</ul>";
     });
@@ -483,7 +607,6 @@ function validateWebsiteData() {
   });
 }
 
-// all member detail pages
 function allMemberPage() {
   const pi = websiteData.team.principalInvestigator;
   const coDirectors = websiteData.team.coDirectors || [];
@@ -492,17 +615,11 @@ function allMemberPage() {
 
   validateWebsiteData();
   memberDetailPage(pi);
-
   coDirectors.forEach((coDirector) => memberDetailPage(coDirector));
-
   advisors.forEach((advisor) => memberDetailPage(advisor));
-
   researchers.forEach((researcher) => memberDetailPage(researcher));
-
   loadPapers();
 }
-
-var websiteData = null;
 
 async function loadWebsiteData() {
   const response = await fetch("api/content.php", { cache: "no-store" });

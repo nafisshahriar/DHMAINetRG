@@ -144,6 +144,34 @@ test("projectPages.js looks up coDirectors in getMemberById", () => {
   assert.match(projectPagesSource, /function\s+getMemberById[\s\S]*coDirectors/);
 });
 
+test("public and admin entrypoints include enhanced navigation and management controls", () => {
+  for (const id of [
+    "site-content",
+    "homepage",
+    "ListPub",
+    "ListSub",
+    "WorkinProg",
+    "CertificatesPage",
+    "AlumniPage",
+    "AboutPage",
+    "sidebar-overlay",
+    "backToTop",
+  ]) {
+    assert.match(publicHtml, new RegExp(`id="${id}"`), `Public HTML missing #${id}`);
+  }
+
+  for (const id of ["import-json", "export-json", "save", "logout"]) {
+    assert.match(adminHtml, new RegExp(`id="${id}"`), `Admin HTML missing #${id}`);
+  }
+
+  const adminJs = fs.readFileSync(path.join(root, "admin", "admin.js"), "utf8");
+  const adminPhp = fs.readFileSync(path.join(root, "api", "admin.php"), "utf8");
+  for (const action of ["upload", "restore", "password", "save"]) {
+    assert.match(adminJs, new RegExp(`action=${action}`), `admin.js missing ${action} integration`);
+    assert.match(adminPhp, new RegExp(`\\$action\\s*===\\s*'${action}'`), `admin.php missing ${action} handler`);
+  }
+});
+
 test("entrypoint asset references exist and admin is not linked publicly", () => {
   assert.doesNotMatch(publicHtml, /href=["'][^"']*admin/i, "The public site must not link to the admin route");
   assert.match(adminHtml, /name="robots" content="noindex, nofollow"/i);
