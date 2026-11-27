@@ -160,7 +160,7 @@ test("public and admin entrypoints include enhanced navigation and management co
     assert.match(publicHtml, new RegExp(`id="${id}"`), `Public HTML missing #${id}`);
   }
 
-  for (const id of ["import-json", "export-json", "save", "logout"]) {
+  for (const id of ["import-json", "export-json", "discard-changes", "modal-root", "save", "logout"]) {
     assert.match(adminHtml, new RegExp(`id="${id}"`), `Admin HTML missing #${id}`);
   }
 
@@ -169,6 +169,9 @@ test("public and admin entrypoints include enhanced navigation and management co
   for (const action of ["upload", "restore", "password", "save"]) {
     assert.match(adminJs, new RegExp(`action=${action}`), `admin.js missing ${action} integration`);
     assert.match(adminPhp, new RegExp(`\\$action\\s*===\\s*'${action}'`), `admin.php missing ${action} handler`);
+  }
+  for (const safetyFn of ["cascadeRenameMemberId", "openPublishReviewModal", "confirmDeleteMember"]) {
+    assert.match(adminJs, new RegExp(`function\\s+${safetyFn}\\b`), `admin.js missing safety helper ${safetyFn}`);
   }
 });
 

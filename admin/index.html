@@ -5,43 +5,73 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Site Manager | DHMAI-NetRG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    />
     <link rel="stylesheet" href="admin.css" />
   </head>
   <body>
     <div id="auth-root"></div>
+
     <div id="dashboard" class="dashboard" hidden>
       <aside class="sidebar">
         <a class="brand" href="../" aria-label="Return to the public site">
           <img src="../images/rg_logo.png" alt="" />
           <span>
-            <strong>Site manager</strong>
-            <small id="admin-user-label">DHMAI-NetRG</small>
+            <strong>DHMAI-NetRG</strong>
+            <small id="admin-user-label">Content Studio</small>
           </span>
         </a>
+
         <nav id="navigation" aria-label="Content sections"></nav>
+
         <div class="sidebar-footer">
-          <a href="../" target="_blank" rel="noopener">View public site <span aria-hidden="true">↗</span></a>
-          <button id="logout" class="nav-button" type="button">Sign out</button>
+          <div class="sidebar-data-tools">
+            <input id="import-json-input" type="file" accept=".json,application/json" hidden />
+            <button id="import-json" class="sidebar-tool-btn" type="button" title="Import a site-content.json file">
+              Import JSON
+            </button>
+            <button id="export-json" class="sidebar-tool-btn" type="button" title="Download current content as site-content.json">
+              Export JSON
+            </button>
+          </div>
+          <a class="sidebar-link" href="../" target="_blank" rel="noopener">
+            <span>Open live website</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button id="logout" class="sidebar-link sidebar-logout" type="button">
+            <span>Sign out</span>
+          </button>
         </div>
       </aside>
+
       <main class="main">
         <header class="topbar">
-          <div>
-            <p class="eyebrow">CONTENT MANAGEMENT</p>
+          <div class="topbar-title-group">
+            <p id="page-eyebrow" class="eyebrow">DASHBOARD</p>
             <h1 id="page-title">Overview</h1>
           </div>
           <div class="top-actions">
             <span id="save-state" class="save-state">All changes saved</span>
-            <input id="import-json-input" type="file" accept=".json,application/json" hidden />
-            <button id="import-json" class="button" type="button" title="Load a site-content.json file into the editor">Import JSON</button>
-            <button id="export-json" class="button" type="button" title="Download live content as site-content.json">Export JSON</button>
-            <button id="save" class="button button-primary" type="button" title="Publish changes (Ctrl+S)">Save changes</button>
+            <button id="discard-changes" class="button button-ghost" type="button" hidden>
+              Discard edits
+            </button>
+            <button id="save" class="button button-primary" type="button" disabled title="Review impact and publish changes (Ctrl+S)">
+              Review &amp; publish
+            </button>
           </div>
         </header>
+
         <div id="workspace" class="workspace"></div>
-        <div id="notice" class="notice" role="status" aria-live="polite"></div>
       </main>
     </div>
+
+    <div id="modal-root" class="modal-backdrop" hidden role="dialog" aria-modal="true"></div>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
     <script src="admin.js" defer></script>
   </body>
 </html>
