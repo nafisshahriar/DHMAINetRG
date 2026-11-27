@@ -118,20 +118,20 @@ function createMemberCard(member, onClick = true) {
 //         <div class="spacing"></div>
 //         <div class="members-page">
 //             <h1 class="section-title" style="color:#2c50b1;">Meet the Team</h1>
-            
+
 //             <h2 class="subsection-title">Principal Investigator</h2>
 //             <br>
 //             <div class="member-group">
 //                 ${createMemberCard(pi)}
 //             </div>
-            
+
 //             <br>
 //             <h2 class="subsection-title">External Advisor</h2>
 //             <br>
 //             <div class="member-group">
 //                 ${advisors.map((advisor) => createMemberCard(advisor)).join("")}
 //             </div>
-            
+
 //             <br>
 //             <h2 class="subsection-title">Researchers</h2>
 //             <br>
@@ -183,9 +183,7 @@ function homePage() {
         </h2>
         <br>
         <div class="member-group member-group-advisors">
-          ${advisors
-            .map((advisor) => createMemberCard(advisor))
-            .join("")}
+          ${advisors.map((advisor) => createMemberCard(advisor)).join("")}
         </div>
         <br>
       </section>
@@ -216,8 +214,7 @@ function homePage() {
         <div class="member-group member-group-researchers">
           ${researchers
             .filter(
-              (researcher) =>
-                !researcher.hideFromHome && !researcher.alumni,
+              (researcher) => !researcher.hideFromHome && !researcher.alumni,
             )
             .map((researcher) => createMemberCard(researcher))
             .join("")}

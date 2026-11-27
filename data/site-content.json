@@ -476,6 +476,22 @@
         "year": "2026",
         "items": [
           {
+            "type": "journal",
+            "memberIds": [
+              "DMG",
+              "DHMAI"
+            ],
+            "highlightForMember": {
+              "DMG": [
+                "Michael Georgiades"
+              ],
+              "DHMAI": [
+                "Hasan Mahmood Aminul Islam"
+              ]
+            },
+            "text": "Michael Georgiades, Iacovos Ioannou, Hasan Mahmood Aminul Islam, Ferheen Ayaz, Yun Hou, and Kin-Hon Ho. \"Intelligent Task Offloading in the Internet of Vehicles: A Systematic Survey of Architectures, Learning-Based Orchestration and Evaluation.\" Systematic Review, Electronics (MDPI), 2026, (Impact Factor: 2.9)."
+          },
+          {
             "type": "conference",
             "memberIds": [
               "SMNS",
